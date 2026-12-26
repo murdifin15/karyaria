@@ -1,0 +1,66 @@
+.halaman {
+  display: grid;
+  gap: var(--jarak-5);
+}
+
+.halaman > * {
+  min-width: 0;
+}
+
+/* Hanya untuk layar sentuh tanpa mouse. */
+.butuhKeyboard {
+  display: none;
+  padding: var(--jarak-3) var(--jarak-4);
+  max-width: none;
+  font-weight: 500;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .butuhKeyboard {
+    display: block;
+  }
+}
+
+.info {
+  display: grid;
+  gap: var(--jarak-5);
+  color: var(--redup);
+}
+
+.info h2 {
+  margin-block-end: var(--jarak-1);
+  color: var(--terang);
+  font-size: 1rem;
+}
+
+.info .skor {
+  color: var(--terang);
+  font-size: var(--ukuran-judul);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.kontrol {
+  display: grid;
+  gap: var(--jarak-2);
+}
+
+.kontrol dt {
+  font-size: var(--ukuran-keterangan);
+}
+
+.kontrol dd {
+  margin: 0;
+  color: var(--terang);
+}
+
+/* Lajur kosong tidak disisakan bila game tidak punya skor atau cara main. */
+@media (min-width: 900px) {
+  .info {
+    grid-template-columns: minmax(0, 1.5fr);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--jarak-7);
+  }
+}

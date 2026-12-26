@@ -1,0 +1,41 @@
+.pembuka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3) var(--jarak-5);
+  margin-block-end: var(--jarak-5);
+}
+
+.pembuka search {
+  flex: 1 1 100%;
+}
+
+.cari {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--jarak-2) var(--jarak-4);
+  border: 0;
+  border-radius: var(--sudut-tombol);
+  background: var(--rangka);
+  color: var(--terang);
+  appearance: none;
+}
+
+.cari::placeholder {
+  color: var(--redup);
+  opacity: 1;
+}
+
+.tidakAda {
+  display: grid;
+  justify-items: start;
+  gap: var(--jarak-4);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+  .pembuka search {
+    flex: 0 1 300px;
+  }
+}

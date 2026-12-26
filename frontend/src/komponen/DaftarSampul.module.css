@@ -1,0 +1,85 @@
+.daftar {
+  --rasio-sampul: 3 / 4;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--jarak-5) var(--jarak-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* Satu game mendapat sampul lebar, supaya halaman tidak terasa kosong. */
+.daftar[data-jumlah="1"] {
+  --rasio-sampul: 16 / 9;
+
+  grid-template-columns: minmax(0, 960px);
+}
+
+.game {
+  display: block;
+  border-radius: var(--sudut-sampul);
+  text-decoration: none;
+}
+
+.sampul {
+  width: 100%;
+  height: auto; /* atribut height di <img> akan mengalahkan aspect-ratio */
+  aspect-ratio: var(--rasio-sampul);
+  margin-block-end: var(--jarak-3);
+  border-radius: var(--sudut-sampul);
+  object-fit: cover;
+  background: var(--rangka);
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 120ms;
+}
+
+/* Bingkai pilihan mengelilingi sampul saja, seperti di layar konsol. */
+.game:focus-visible {
+  outline: none;
+}
+
+.game:focus-visible .sampul {
+  outline-color: var(--terang);
+}
+
+@media (hover: hover) {
+  .game:hover .sampul {
+    outline-color: var(--terang);
+  }
+}
+
+/* Paling banyak dua baris. Pembaca layar tetap membaca judul lengkap. */
+.judul {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.keterangan {
+  display: block;
+  color: var(--redup);
+  font-size: var(--ukuran-keterangan);
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .daftar {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--jarak-6) var(--jarak-5);
+  }
+
+  .daftar[data-jumlah="2"] {
+    --rasio-sampul: 4 / 3;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .daftar[data-jumlah="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

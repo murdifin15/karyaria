@@ -1,0 +1,106 @@
+/* Tinggi maksimal game menyisakan ruang untuk menu dan tombol di sekitarnya,
+   sehingga tombol layar penuh terlihat tanpa menggulir. */
+.arena {
+  --tinggi-game: max(280px, calc(100dvh - 210px));
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--sudut-panel);
+  background: var(--rangka);
+}
+
+/* Cahaya layar: sampul yang dikaburkan menyala di sisi game. Ukurannya dilebihkan
+   supaya tepi kaburnya jatuh di luar area yang terlihat. */
+.cahaya {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  width: 140%;
+  max-width: none;
+  height: 140%;
+  object-fit: cover;
+  filter: blur(48px) saturate(1.2) brightness(0.45);
+}
+
+.panggung {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Game dan lapisan pesan menempati sel yang sama. */
+.game,
+.lapisan {
+  grid-area: 1 / 1;
+}
+
+.game {
+  width: min(100%, var(--tinggi-game) * var(--rasio));
+  height: auto;
+  aspect-ratio: var(--rasio);
+  border: 0;
+}
+
+/* Ke dalam, karena bagian luar area game terpotong. */
+.game:focus-visible {
+  outline-offset: -3px;
+}
+
+.belumSiap {
+  visibility: hidden;
+}
+
+.lapisan {
+  display: grid;
+  place-items: center;
+  padding: var(--jarak-4);
+}
+
+.bawah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3) var(--jarak-5);
+  margin-block-start: var(--jarak-4);
+}
+
+.bawah h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jarak-2);
+}
+
+.penuh {
+  --tinggi-game: calc(100dvh - 60px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 60px 1fr;
+  border-radius: 0;
+}
+
+.keluar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-inline: var(--jarak-2);
+}
+
+@media (min-width: 900px) {
+  .arena:not(.penuh) {
+    --tinggi-game: max(320px, calc(100dvh - 266px));
+  }
+
+  .bawah {
+    margin-block-start: var(--jarak-5);
+  }
+}

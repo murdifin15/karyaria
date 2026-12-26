@@ -1,0 +1,40 @@
+/* Semua nilai berasal dari StyleGuide.md. Ubah di sana dan di sini bersamaan. */
+:root {
+  color-scheme: dark;
+
+  --malam: #20242e;
+  --rangka: #282d39;
+  --pilih: #3a4152;
+  --terang: #f1f3f8;
+  --redup: #b4bccd;
+
+  --huruf: "Geist", system-ui, sans-serif;
+
+  --ukuran-judul: 1.75rem;
+  --ukuran-subjudul: 1.125rem;
+  --ukuran-keterangan: 0.875rem;
+
+  --jarak-1: 4px;
+  --jarak-2: 8px;
+  --jarak-3: 12px;
+  --jarak-4: 16px;
+  --jarak-5: 24px;
+  --jarak-6: 32px;
+  --jarak-7: 48px;
+  --jarak-8: 64px;
+
+  --sudut-tombol: 10px;
+  --sudut-sampul: 14px;
+  --sudut-panel: 18px;
+
+  --tepi-halaman: 16px;
+  --lebar-menu: 232px;
+  --lebar-isi: 1600px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --ukuran-judul: 2.25rem;
+    --tepi-halaman: 32px;
+  }
+}

@@ -1,0 +1,55 @@
+.kosong {
+  position: relative;
+  isolation: isolate;
+  min-height: max(440px, calc(100dvh - 100px));
+  overflow: hidden;
+  border-radius: var(--sudut-panel);
+  background: #2a1bd0;
+}
+
+/* Gambar mulai di bawah teks, supaya teks tetap di atas warna gelap. */
+.gambar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: 62%;
+  overflow: visible; /* puncak lingkaran boleh melewati tepi atas gambar */
+}
+
+.teks {
+  padding: var(--jarak-5);
+}
+
+.teks h1 {
+  max-width: 9ch;
+  font-size: 2.5rem;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.teks p {
+  max-width: 24ch;
+  margin-block-start: var(--jarak-4);
+}
+
+@media (min-width: 900px) {
+  .kosong {
+    min-height: max(480px, calc(100dvh - 64px));
+  }
+
+  .teks {
+    padding: var(--jarak-7);
+  }
+
+  .teks h1 {
+    font-size: 3.75rem;
+  }
+}
+
+/* Gambar baru boleh setinggi panel bila cukup lebar untuk berada di samping teks. */
+@media (min-width: 1100px) and (min-aspect-ratio: 8/5) {
+  .gambar {
+    height: 100%;
+  }
+}

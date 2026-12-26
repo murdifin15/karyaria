@@ -1,0 +1,17 @@
+.pesan {
+  display: grid;
+  justify-items: start;
+  gap: var(--jarak-2);
+  max-width: 480px;
+  padding: var(--jarak-5);
+}
+
+.pesan :is(h1, h2) {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.pesan p {
+  margin-block-end: var(--jarak-3);
+  color: var(--redup);
+}

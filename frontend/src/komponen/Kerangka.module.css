@@ -1,0 +1,191 @@
+/* Layar sempit: nama situs dan menu utama sebaris, kategori di bawahnya. */
+.samping {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--jarak-3);
+  padding: var(--jarak-2) var(--tepi-halaman) 0;
+}
+
+.merek {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.navigasi {
+  display: contents;
+}
+
+.navigasi ul {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+
+.utama {
+  justify-content: flex-end;
+}
+
+.navigasi a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--jarak-2);
+  border-radius: var(--sudut-tombol);
+  color: var(--redup);
+  font-size: var(--ukuran-keterangan);
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+
+.navigasi a[aria-current="page"] {
+  color: var(--terang);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .navigasi a:hover {
+    color: var(--terang);
+  }
+}
+
+/* Judul kategori tetap dibaca pembaca layar walau tidak terlihat di layar sempit. */
+.judulKategori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.navigasi > div {
+  grid-column: 1 / -1;
+  margin-block-start: var(--jarak-2);
+}
+
+.kategori {
+  gap: var(--jarak-2);
+}
+
+.kategori a {
+  padding-inline: var(--jarak-3);
+  background: var(--rangka);
+}
+
+.kategori a[aria-current="page"] {
+  background: var(--pilih);
+}
+
+.isi {
+  width: 100%;
+  max-width: calc(var(--lebar-isi) + 2 * var(--tepi-halaman));
+  min-width: 0;
+  padding: var(--jarak-4) var(--tepi-halaman) var(--jarak-8);
+}
+
+/* Fokus dipindah ke sini oleh tautan lompat, bukan sesuatu yang bisa ditekan. */
+.isi:focus {
+  outline: none;
+}
+
+/* Hanya terlihat saat difokus dengan keyboard. */
+.lompat {
+  position: absolute;
+  top: var(--jarak-2);
+  left: var(--jarak-3);
+  z-index: 1;
+  padding: var(--jarak-3) var(--jarak-4);
+  border-radius: var(--sudut-tombol);
+  background: var(--terang);
+  color: var(--malam);
+  font-weight: 600;
+}
+
+.lompat:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (max-width: 899.98px) {
+  .hanyaLebar {
+    display: none;
+  }
+}
+
+/* Layar lebar: menu tetap di kiri, isi bergulir di kanan. */
+@media (min-width: 900px) {
+  .kerangka {
+    display: grid;
+    grid-template-columns: var(--lebar-menu) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .samping {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100dvh;
+    padding: var(--jarak-5) var(--jarak-4);
+    overflow-y: auto;
+    background: var(--rangka);
+  }
+
+  .merek {
+    margin-block-end: var(--jarak-4);
+    padding-inline: var(--jarak-3);
+    border-radius: var(--sudut-tombol);
+  }
+
+  .navigasi {
+    display: block;
+  }
+
+  .navigasi ul {
+    display: grid;
+    justify-content: stretch;
+    gap: var(--jarak-1);
+  }
+
+  .navigasi a,
+  .kategori a {
+    padding-inline: var(--jarak-3);
+    background: none;
+    font-size: 1rem;
+  }
+
+  .navigasi a[aria-current="page"] {
+    background: var(--pilih);
+  }
+
+  .navigasi > div {
+    margin-block-start: var(--jarak-5);
+  }
+
+  .judulKategori {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0 var(--jarak-3) var(--jarak-2);
+    clip-path: none;
+    color: var(--redup);
+    font-size: var(--ukuran-keterangan);
+  }
+
+  .isi {
+    padding-block-start: var(--jarak-6);
+  }
+}

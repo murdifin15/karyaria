@@ -1,0 +1,104 @@
+# Tasks: Lapakgame MVP
+
+**Status: MVP selesai, 27 Desember 2026.** Uji Safari dicatat terpisah di bagian "Setelah MVP".
+
+Kerjakan berurutan. Centang setelah bagian "Selesai bila" terbukti, bukan setelah kodenya ditulis.
+
+## 0. Persiapan dokumen
+- [x] Buat folder proyek dengan `backend/` dan `frontend/`
+- [x] Tulis `PRD.md`, `StyleGuide.md`, dan `Tasks.md`
+- [x] Ketiga file disetujui
+
+## 1. Fondasi
+- [x] Siapkan backend: Express + TypeScript
+- [x] Siapkan frontend: React + Vite + TypeScript
+- [x] Teruskan `/api` dan `/games` dari Vite ke backend
+- [x] Buat satu perintah untuk menyalakan keduanya
+- [x] Buat `.gitignore` dan `README.md` berisi cara menjalankan
+
+**Selesai bila:** satu perintah menyalakan keduanya, dan halaman frontend menampilkan jawaban dari backend.
+
+## 2. Katalog di backend
+- [x] Tentukan bentuk data game dan pemeriksa `game.json`
+- [x] Baca semua folder di `backend/games/` saat server dinyalakan
+- [x] Lewati game yang infonya salah dan tulis penyebabnya di terminal
+- [x] Buat `GET /api/games` dan `GET /api/games/:slug`
+- [x] Sajikan file game di `/games` dengan header CORS
+- [x] Uji: game valid, `game.json` rusak, slug tidak valid, game tidak ditemukan
+
+**Selesai bila:** semua uji lulus, dan satu folder rusak tidak menghilangkan game lain.
+
+## 3. Game contoh dan penghubungnya
+- [x] Buat Injak Petak: 9 petak, 30 detik, sentuh/mouse/tombol 1-9
+- [x] Buat `game.json` dan sampulnya
+- [x] Buat penghubung di platform: terima `siap` dan `selesai`, kirim `mulai`
+- [x] Tolak pesan dari pengirim lain atau dengan bentuk yang salah
+- [x] Uji penghubung, termasuk pesan yang harus ditolak
+
+**Selesai bila:** Injak Petak di dalam iframe ber-sandbox bisa mengirim skor ke platform.
+
+## 4. Dasar tampilan
+- [x] Muat skill `frontend-design` sebelum menulis kode UI
+- [x] Pasang warna, jarak, dan garis sebagai variabel CSS
+- [x] Pasang Gasoek One dan Plus Jakarta Sans, subset latin saja
+- [x] Buat kerangka halaman: header, navigasi, area isi
+- [x] Buat tombol dan gaya fokus keyboard
+
+**Selesai bila:** kerangka tampil benar di lebar 360px, 768px, dan 1280px.
+
+## 5. Halaman katalog
+- [x] Buat susunan lapangan engklek untuk desktop dan mobile
+- [x] Buat petak game dan petak kosong
+- [x] Buat pencarian dan filter kategori yang tersimpan di URL
+- [x] Buat keadaan memuat, gagal memuat, dan hasil pencarian kosong
+- [x] Periksa susunan dengan 1, 2, 6, 7, dan 13 game memakai data uji
+
+**Selesai bila:** lapangan tetap utuh pada semua jumlah itu, dan data uji tidak ikut di hasil build.
+
+## 6. Halaman main
+- [x] Tampilkan game sesuai rasionya, beserta panel info
+- [x] Buat layar penuh dan penggantinya bila tidak didukung
+- [x] Tampilkan pesan dan tombol muat ulang bila game tidak siap dalam 10 detik
+- [x] Buat halaman "Game tidak ditemukan"
+- [x] Beri tahu pemain HP bila game butuh keyboard
+- [x] Pindahkan fokus ke game setelah siap, supaya keyboard langsung bekerja
+
+**Selesai bila:** Injak Petak bisa dimainkan sampai selesai dengan sentuhan dan dengan keyboard.
+
+## 7. Skor dan riwayat
+- [x] Simpan skor terbaik, skor terakhir, dan waktu main di `localStorage`
+- [x] Dukung skor `tertinggi`, `terendah`, dan game tanpa skor
+- [x] Tetap berjalan bila `localStorage` diblokir atau isinya rusak
+- [x] Buat halaman riwayat dan "Hapus riwayat" dengan konfirmasi
+- [x] Pasang gaco di katalog beserta lompatannya
+- [x] Uji logika penyimpanan
+
+**Selesai bila:** skor tetap ada setelah browser ditutup dan dibuka lagi.
+
+## 8. Pemeriksaan akhir
+- [x] Sajikan hasil build frontend dari Express
+- [x] Coba semua halaman hanya dengan keyboard
+- [x] Coba dengan pengaturan gerak dikurangi
+- [x] Coba di HP sungguhan lewat jaringan Wi-Fi
+- [x] Coba di Chrome, Edge, dan Firefox
+- [x] Lighthouse mobile minimal 90 untuk Performance dan Accessibility
+- [x] Kritik tampilan lewat screenshot, lalu perbaiki
+- [x] Tulis panduan "Cara menambah game" di `README.md`
+- [x] Pasang game kedua dengan mengikuti panduan itu tanpa mengubah kode platform, lalu hapus lagi
+
+**Selesai bila:** kelima syarat di PRD bagian 10 terpenuhi.
+
+## 9. Tampilan baru: konsol gelap
+Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
+- [x] Tulis ulang `StyleGuide.md`
+- [x] Ganti warna dan huruf, pindahkan kategori ke menu samping
+- [x] Buat katalog sampul yang ukurannya mengikuti jumlah game, dan gambar untuk katalog kosong
+- [x] Ubah halaman main (cahaya layar) dan riwayat
+- [x] Hapus lapangan, gaco, dan huruf lama
+- [x] Uji di Chrome, Edge, dan Firefox pada lebar 320 sampai 1920px, dengan keyboard, dan dengan Lighthouse
+- [ ] Coba lagi di HP sungguhan
+
+## Setelah MVP (jangan dikerjakan dulu)
+- Game sungguhan pertama
+- Memilih hosting, domain, dan menguji di Safari
+- Tahap 2: login, leaderboard online, favorit, panel admin, SQLite
