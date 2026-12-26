@@ -4,6 +4,8 @@
 
 Wadah untuk beberapa game web buatan sendiri. Pemain memilih game dari katalog dan langsung main di browser, tanpa instal dan tanpa daftar. Pembuat game cukup menambah satu folder, tanpa mengubah kode platform.
 
+**Buka webnya: https://lapakgame.murdifin15.workers.dev**
+
 ![Halaman katalog Lapakgame sebelum ada game yang dipasang](docs/gambar/katalog.webp)
 
 - **Katalog** dengan pencarian dan kategori.

@@ -102,8 +102,9 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Buat Worker dengan jawaban yang sama seperti Express
 - [x] Kumpulkan web dan game di folder `dist`, dan tolak file di atas 25 MB
 - [x] Uji di simulasi Cloudflare lokal dengan Chrome, Edge, dan Firefox
-- [ ] Buat akun Cloudflare dan hubungkan ke GitHub
-- [ ] Cek web yang sudah tayang, termasuk di HP
+- [x] Buat akun Cloudflare dan hubungkan ke GitHub
+- [x] Tayangkan di https://lapakgame.murdifin15.workers.dev dan cek di Chrome, Edge, dan Firefox
+- [ ] Cek web yang sudah tayang di HP sungguhan
 
 ## Setelah MVP (jangan dikerjakan dulu)
 - Game sungguhan pertama
