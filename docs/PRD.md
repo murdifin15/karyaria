@@ -110,6 +110,7 @@ Dikirim dengan `postMessage`. Semua pesan memakai bentuk `{ sumber: "lapakgame",
 - Asal pesan dari iframe seperti ini terbaca `"null"`, jadi platform memeriksa pengirim lewat `event.source`, lalu memeriksa bentuk dan isi pesannya.
 - File di `/games` dikirim dengan header `Access-Control-Allow-Origin: *`, supaya game yang memakai modul JavaScript tetap bisa dimuat.
 - Browser melarang game mengambil fokus sendiri sebelum disentuh pemain. Platform memfokuskan iframe setelah `siap`, jadi game cukup mendengarkan `keydown` di `document`, termasuk Enter untuk mulai.
+- Panel browser di dalam aplikasi Claude tidak memuat CSS dan JavaScript game yang dikunci di iframe. Coba game di browser biasa.
 
 ## 7. Rekomendasi Stack
 
@@ -130,13 +131,13 @@ Dikirim dengan `postMessage`. Semua pesan memakai bentuk `{ sumber: "lapakgame",
 - **Next.js:** frontend dan backend jadi satu, lebih baik untuk mesin pencari. Konsepnya lebih banyak untuk pemula. Layak ditinjau ulang bila pengunjung dari Google menjadi prioritas.
 - **Situs statis tanpa backend:** paling sederhana dan murah, tetapi harus dirombak saat leaderboard dibuat.
 
-Node.js 24 sudah terpasang di komputer ini dan memenuhi syarat Vite serta Express versi terbaru.
+Butuh Node.js 24 atau lebih baru, karena backend menjalankan file TypeScript langsung tanpa proses build.
 
 ## 8. Susunan teknis
 
 ```
 lapakgame/
-  PRD.md  StyleGuide.md  Tasks.md
+  docs/        PRD, StyleGuide, dan Tasks
   backend/
     src/       server Express dan pembaca katalog
     games/     satu folder per game

@@ -1,6 +1,11 @@
 {
   "name": "lapakgame",
   "private": true,
+  "description": "Wadah untuk beberapa game web buatan sendiri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/murdifin15/lapakgame.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=24"

@@ -1,8 +1,17 @@
+# Dibuat ulang dengan npm install dan npm run build
 node_modules/
 dist/
-*.log
+coverage/
+
+# Rahasia dan pengaturan pribadi
 .env
 .env.*
 !.env.example
+*.local
+
+# Log, sistem operasi, dan editor
+*.log
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/

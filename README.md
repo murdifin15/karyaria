@@ -1,51 +1,63 @@
 # Lapakgame
 
-Website yang menampung game web buatan sendiri. Rencananya ada di [PRD.md](PRD.md), tampilannya di [StyleGuide.md](StyleGuide.md), dan kemajuannya di [Tasks.md](Tasks.md).
+[![Periksa](https://github.com/murdifin15/lapakgame/actions/workflows/periksa.yml/badge.svg)](https://github.com/murdifin15/lapakgame/actions/workflows/periksa.yml)
+
+Wadah untuk beberapa game web buatan sendiri. Pemain memilih game dari katalog dan langsung main di browser, tanpa instal dan tanpa daftar. Pembuat game cukup menambah satu folder, tanpa mengubah kode platform.
+
+![Halaman katalog Lapakgame sebelum ada game yang dipasang](docs/gambar/katalog.webp)
+
+- **Katalog** dengan pencarian dan kategori.
+- **Halaman main** dengan layar penuh, untuk keyboard maupun sentuhan.
+- **Skor dan riwayat** yang tersimpan di browser pemain.
+- **Game terisolasi.** Tiap game berjalan di iframe terkunci, jadi game yang rusak tidak ikut merusak web.
+
+Dibuat dengan React, Vite, Express, dan TypeScript.
 
 ## Menjalankan
 
-Butuh Node.js 24 atau lebih baru. Semua perintah dijalankan dari folder ini.
+Butuh [Node.js](https://nodejs.org) 24 atau lebih baru.
 
-```powershell
+```sh
+git clone https://github.com/murdifin15/lapakgame.git
+cd lapakgame
 npm install
-```
-
-```powershell
 npm run dev
 ```
 
-Buka http://localhost:5400. Hentikan dengan Ctrl+C.
+Buka http://localhost:5400. Hentikan dengan Ctrl+C. Katalognya masih kosong sampai kamu [menambah game](#cara-menambah-game).
 
-## Menjalankan hasil jadi
-
-Membuat hasil build, lalu menyajikan web dan game dari satu server di http://localhost:4400. Matikan `npm run dev` lebih dulu, karena port-nya sama.
-
-```powershell
-npm start
-```
-
-Supaya bisa dibuka dari HP di Wi-Fi yang sama, pakai perintah ini, lalu buka alamat "Dari HP" yang muncul di terminal. Bila Windows bertanya soal firewall, izinkan untuk jaringan privat. Pakai hanya di Wi-Fi yang kamu percaya.
-
-```powershell
-npm run start:wifi
-```
-
-## Perintah lain
+## Perintah
 
 | Perintah | Kegunaan |
 |---|---|
-| `npm run cek` | Memeriksa tipe TypeScript di backend dan frontend |
-| `npm test` | Menjalankan pengujian backend dan frontend |
-| `npm run build` | Membuat hasil jadi frontend di `frontend/dist` |
+| `npm run dev` | Menjalankan backend dan frontend untuk pengembangan |
+| `npm start` | Membuat hasil build, lalu menyajikan semuanya dari satu server di http://localhost:4400 |
+| `npm run start:wifi` | Sama, tetapi bisa dibuka dari HP di Wi-Fi yang sama |
+| `npm run cek` | Memeriksa tipe TypeScript |
+| `npm test` | Menjalankan pengujian |
+| `npm run build` | Membuat hasil build frontend di `frontend/dist` |
+
+Hentikan `npm run dev` sebelum `npm start`, karena keduanya memakai port 4400. Untuk `start:wifi`, buka alamat "Dari HP" yang muncul di terminal, dan pakai hanya di Wi-Fi yang kamu percaya. Bila Windows bertanya soal firewall, izinkan untuk jaringan privat.
 
 ## Susunan
 
-- `backend/` : server Express, port 4400. Node.js menjalankan file TypeScript-nya langsung, tanpa proses build.
-- `backend/games/` : satu folder per game. Aturannya ada di PRD bagian 6. Nyalakan ulang server setelah menambah atau mengubah `game.json`; game yang salah dilewati dan alasannya muncul di terminal.
-- `frontend/` : tampilan React dengan Vite, port 5400. Permintaan ke `/api` dan `/games` diteruskan ke backend.
-  - `src/halaman/` : satu file per halaman.
-  - `src/komponen/` : bagian yang dipakai berulang, seperti tombol dan kerangka.
-  - `src/gaya/` : warna, huruf, dan jarak dari StyleGuide sebagai variabel CSS.
+```
+backend/
+  src/          server Express, port 4400
+  games/        satu folder per game
+  test/
+frontend/
+  src/
+    halaman/    satu file per halaman
+    komponen/   bagian yang dipakai berulang
+    gaya/       warna, huruf, dan jarak
+  test/
+docs/           dokumen perencanaan
+```
+
+- [PRD](docs/PRD.md): apa yang dibangun dan aturan sambungan game.
+- [StyleGuide](docs/StyleGuide.md): warna, huruf, dan tata letak.
+- [Tasks](docs/Tasks.md): kemajuan dan rencana berikutnya.
 
 ## Cara menambah game
 
@@ -71,7 +83,7 @@ Kode platform tidak perlu diubah. Cukup tambah satu folder.
 }
 ```
 
-Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan di [PRD bagian 6.2](PRD.md).
+Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan di [PRD bagian 6.2](docs/PRD.md).
 
 **3. Buat `index.html`.** Contoh ini game lengkap yang bisa dijadikan titik awal:
 
@@ -146,4 +158,4 @@ Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan 
 - Tampilannya mengikuti ukuran jendela, dari lebar 320px sampai layar penuh.
 - Bisa dimainkan dengan sentuhan. Bila tidak, isi `"sentuh": null`, lalu pemain HP diberi tahu.
 - Tombol panah dan Spasi memanggil `event.preventDefault()`, supaya halaman tidak ikut bergulir.
-- Dicoba di browser biasa. Panel browser di dalam aplikasi Claude tidak memuat CSS dan JavaScript game yang dikunci di iframe.
+- Dicoba di laptop dan di HP.
