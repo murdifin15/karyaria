@@ -36,6 +36,8 @@ Buka http://localhost:5400. Hentikan dengan Ctrl+C. Katalognya masih kosong samp
 | `npm run cek` | Memeriksa tipe TypeScript |
 | `npm test` | Menjalankan pengujian |
 | `npm run build` | Membuat hasil build frontend di `frontend/dist` |
+| `npm run build:cloudflare` | Mengumpulkan web dan game di `dist`, siap untuk Cloudflare |
+| `npm run cloudflare` | Menjalankan simulasi Cloudflare di http://localhost:4600 |
 
 Hentikan `npm run dev` sebelum `npm start`, karena keduanya memakai port 4400. Untuk `start:wifi`, buka alamat "Dari HP" yang muncul di terminal, dan pakai hanya di Wi-Fi yang kamu percaya. Bila Windows bertanya soal firewall, izinkan untuk jaringan privat.
 
@@ -52,12 +54,23 @@ frontend/
     komponen/   bagian yang dipakai berulang
     gaya/       warna, huruf, dan jarak
   test/
-docs/           dokumen perencanaan
+docs/             dokumen perencanaan
+wrangler.jsonc    pengaturan Cloudflare
 ```
 
 - [PRD](docs/PRD.md): apa yang dibangun dan aturan sambungan game.
 - [StyleGuide](docs/StyleGuide.md): warna, huruf, dan tata letak.
 - [Tasks](docs/Tasks.md): kemajuan dan rencana berikutnya.
+
+## Menayangkan di Cloudflare
+
+Web dan game tayang di satu Cloudflare Worker, cukup dengan paket gratis. File dikirim langsung oleh Cloudflare, dan [worker.ts](backend/src/worker.ts) menggantikan Express untuk alamat `/api`. Pengaturannya ada di [wrangler.jsonc](wrangler.jsonc).
+
+1. Coba dulu dengan `npm run cloudflare`.
+2. Di [dashboard Cloudflare](https://dash.cloudflare.com), buat Worker baru dengan mengimpor repositori GitHub ini.
+3. Isi nama Worker `lapakgame`, build command `npm run build:cloudflare`, dan deploy command `npx wrangler deploy`.
+
+Setelah itu, setiap unggahan ke cabang `main` ikut memperbarui web. Satu file maksimal 25 MB; build berhenti dan menyebutkan nama filenya bila ada yang lebih besar.
 
 ## Cara menambah game
 

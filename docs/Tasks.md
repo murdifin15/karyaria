@@ -98,7 +98,14 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Uji di Chrome, Edge, dan Firefox pada lebar 320 sampai 1920px, dengan keyboard, dan dengan Lighthouse
 - [ ] Coba lagi di HP sungguhan
 
+## 10. Siap tayang di Cloudflare
+- [x] Buat Worker dengan jawaban yang sama seperti Express
+- [x] Kumpulkan web dan game di folder `dist`, dan tolak file di atas 25 MB
+- [x] Uji di simulasi Cloudflare lokal dengan Chrome, Edge, dan Firefox
+- [ ] Buat akun Cloudflare dan hubungkan ke GitHub
+- [ ] Cek web yang sudah tayang, termasuk di HP
+
 ## Setelah MVP (jangan dikerjakan dulu)
 - Game sungguhan pertama
-- Memilih hosting, domain, dan menguji di Safari
+- Domain sendiri, dan menguji di Safari
 - Tahap 2: login, leaderboard online, favorit, panel admin, SQLite

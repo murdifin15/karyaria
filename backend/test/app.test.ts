@@ -55,8 +55,9 @@ it("file game yang tidak ada dan jalan keluar folder menjawab 404", async () => 
 
 describe("menyajikan hasil build frontend", () => {
   async function nyalakanDenganWeb(): Promise<string> {
-    const folderWeb = await buatFolderGames();
-    await mkdir(path.join(folderWeb, "assets"));
+    // Berawalan titik, karena Express bisa menganggapnya file tersembunyi.
+    const folderWeb = path.join(await buatFolderGames(), ".web");
+    await mkdir(path.join(folderWeb, "assets"), { recursive: true });
     await writeFile(path.join(folderWeb, "index.html"), "<!doctype html><title>Web</title>");
     await writeFile(path.join(folderWeb, "assets", "app-123.js"), "1");
     return nyalakan(folderWeb);

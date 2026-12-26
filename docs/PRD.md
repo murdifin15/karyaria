@@ -153,7 +153,9 @@ lapakgame/
 
 - Backend membaca dan memeriksa semua `game.json` saat dinyalakan. Game yang infonya salah dilewati, dan terminal menampilkan nama folder serta kesalahannya. Game lain tetap tampil.
 - Saat pengembangan, Vite meneruskan `/api` dan `/games` ke backend.
-- Saat rilis, Express juga menyajikan hasil build frontend, sehingga cukup satu server.
+- Dengan `npm start`, Express juga menyajikan hasil build frontend, sehingga cukup satu server.
+- **Hosting: Cloudflare Workers.** Dipilih karena selalu menyala, file dikirim gratis tanpa batas permintaan, dan boleh untuk situs komersial. Di sana `worker.ts` menggantikan Express dengan jawaban yang sama, dan daftar game dimasukkan saat build karena Worker tidak bisa membaca folder. Setiap perubahan alamat `/api` harus dibuat di `app.ts` dan `worker.ts`.
+- SQLite di tahap 2 diganti Cloudflare D1, yang juga berbasis SQLite.
 
 ## 9. Syarat kualitas
 

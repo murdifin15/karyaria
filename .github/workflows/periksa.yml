@@ -21,4 +21,5 @@ jobs:
       - run: npm ci
       - run: npm run cek
       - run: npm test
-      - run: npm run build
+      - run: npm run build:cloudflare
+      - run: npx wrangler deploy --dry-run

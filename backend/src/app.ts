@@ -2,6 +2,7 @@ import compression from "compression";
 import express, { type ErrorRequestHandler } from "express";
 import path from "node:path";
 import type { Game } from "./game.ts";
+import { ALAMAT_HALAMAN } from "./rute.ts";
 
 type Pilihan = {
   games: Game[];
@@ -60,10 +61,9 @@ function pasangWeb(app: express.Express, folderWeb: string) {
   );
   app.use(express.static(folderWeb));
 
-  // Alamat seperti /riwayat tidak punya file sendiri. React Router yang membacanya di browser.
-  // Alamat bertitik berarti file, jadi file yang tidak ada tetap dijawab 404.
-  app.get(/^\/(?!(?:api|games|assets)(?:\/|$))[^.]*$/, (_req, res) => {
-    res.sendFile(path.join(folderWeb, "index.html"));
+  app.get(ALAMAT_HALAMAN, (_req, res) => {
+    // root dipisah, supaya proyek di dalam folder berawalan titik tidak dianggap file tersembunyi.
+    res.sendFile("index.html", { root: folderWeb });
   });
 }
 
