@@ -1,6 +1,7 @@
 {
   "name": "lapakgame",
   "private": true,
+  "license": "MIT",
   "description": "Wadah untuk beberapa game web buatan sendiri",
   "repository": {
     "type": "git",

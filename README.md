@@ -159,3 +159,7 @@ Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan 
 - Bisa dimainkan dengan sentuhan. Bila tidak, isi `"sentuh": null`, lalu pemain HP diberi tahu.
 - Tombol panah dan Spasi memanggil `event.preventDefault()`, supaya halaman tidak ikut bergulir.
 - Dicoba di laptop dan di HP.
+
+## Lisensi
+
+[MIT](LICENSE). Kode ini boleh dipakai, diubah, dan dibagikan, asalkan pemberitahuan hak cipta dan lisensinya tetap disertakan.

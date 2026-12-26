@@ -1,6 +1,7 @@
 {
   "name": "@lapakgame/backend",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.ts",
