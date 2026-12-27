@@ -4,7 +4,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: var(--jarak-3);
-  padding: var(--jarak-2) var(--tepi-halaman) 0;
+  padding: var(--jarak-2) var(--tepi-kanan) 0 var(--tepi-kiri);
 }
 
 .merek {
@@ -90,7 +90,7 @@
   width: 100%;
   max-width: calc(var(--lebar-isi) + 2 * var(--tepi-halaman));
   min-width: 0;
-  padding: var(--jarak-4) var(--tepi-halaman) var(--jarak-8);
+  padding: var(--jarak-4) var(--tepi-kanan) var(--jarak-8) var(--tepi-kiri);
 }
 
 /* Fokus dipindah ke sini oleh tautan lompat, bukan sesuatu yang bisa ditekan. */
@@ -129,8 +129,10 @@
 /* Layar lebar: menu tetap di kiri, isi bergulir di kanan. */
 @media (min-width: 900px) {
   .kerangka {
+    --aman-kiri: env(safe-area-inset-left, 0px);
+
     display: grid;
-    grid-template-columns: var(--lebar-menu) minmax(0, 1fr);
+    grid-template-columns: calc(var(--lebar-menu) + var(--aman-kiri)) minmax(0, 1fr);
     min-height: 100dvh;
   }
 
@@ -140,6 +142,7 @@
     display: block;
     height: 100dvh;
     padding: var(--jarak-5) var(--jarak-4);
+    padding-inline-start: calc(var(--jarak-4) + var(--aman-kiri));
     overflow-y: auto;
     background: var(--rangka);
   }
@@ -187,5 +190,6 @@
 
   .isi {
     padding-block-start: var(--jarak-6);
+    padding-inline-start: var(--tepi-halaman); /* sisi kiri sudah dijaga menu */
   }
 }

@@ -6,7 +6,7 @@ Diganti total pada 27 Desember 2026. Arah lama (lapangan engklek hijau) tidak di
 
 Lapakgame tampil seperti layar utama konsol game: menu di kiri, sampul tinggi berjajar di kanan. Platformnya sendiri hanya memakai abu-abu kebiruan dan putih. **Semua warna datang dari sampul game**, jadi tiap game baru membuat halaman lebih hidup tanpa mengubah platform.
 
-**Satu hal yang harus diingat orang: cahaya layar.** Saat game dibuka, warna sampulnya menyala lembut mengisi sisi area game, seperti cahaya TV di dinding kamar. Semua unsur lain dibuat tenang.
+**Satu hal yang harus diingat orang: cahaya layar.** Saat game dibuka, warna sampulnya menyala lembut selama memuat dan di sisi game yang tidak selebar layar, seperti cahaya TV di dinding kamar. Semua unsur lain dibuat tenang.
 
 ### Prinsip
 1. **Sampul yang bicara.** Platform tidak punya warna aksen. Kalau ada warna, itu dari game.
@@ -110,8 +110,8 @@ Kategori hanya muncul di halaman katalog pada mobile, supaya game mendapat ruang
 ```
 +--------------+--------------------------------------------+
 | Lapakgame    |  +--------------------------------------+  |
-|              |  |cahaya|         game          |cahaya |  |
-|  Semua game  |  |      |                       |       |  |
+|              |  |                                      |  |
+|  Semua game  |  |                 game                 |  |
 |  Riwayat main|  +--------------------------------------+  |
 |              |  Judul game     [Layar penuh] [Kembali...] |
 |              |                                            |
@@ -120,19 +120,20 @@ Kategori hanya muncul di halaman katalog pada mobile, supaya game mendapat ruang
 +--------------+--------------------------------------------+
 ```
 
-Tinggi game dibatasi supaya tombol di bawahnya terlihat tanpa menggulir. Di mobile semuanya satu lajur.
+Gambar di atas untuk game mendatar. Game tegak dan persegi berada di tengah, dengan cahaya layar di kiri dan kanannya. Tinggi game dibatasi supaya tombol di bawahnya terlihat tanpa menggulir. Di mobile semuanya satu lajur.
 
-### Layar penuh di HP dan tablet, game mendatar
+### Layar penuh
 
 ```
-+-----------------------------------+--------+
-|                                   |[Keluar]|
-|        game setinggi layar        | cahaya |
-|                                   | layar  |
-+-----------------------------------+--------+
++--------------------------------------------+
+|                               (jeda game)  |
+|                                       (x)  |
+|            game sebesar layar              |
+|                                            |
++--------------------------------------------+
 ```
 
-Game mendapat seluruh tinggi layar. Bila layar masih tegak, seluruh susunan ini diputar seperempat putaran.
+Sama di HP, laptop, dan monitor. Di HP yang masih tegak, game mendatar diputar seperempat putaran.
 
 ### Riwayat
 Satu panel Rangka berisi daftar baris: sampul kecil, judul, skor terbaik, skor terakhir, waktu main. Di mobile, skor turun ke bawah judul.
@@ -151,7 +152,7 @@ Satu panel Rangka berisi daftar baris: sampul kecil, judul, skor terbaik, skor t
 
 **Panel pesan.** Latar Rangka, untuk kesalahan dan alamat yang tidak ditemukan. Berisi judul, satu kalimat, dan satu tombol utama.
 
-**Layar penuh.** Tombol "Keluar layar penuh" di kanan atas, di luar game, supaya tidak tersentuh saat bermain. Pada game mendatar di HP dan tablet, tombolnya pindah ke sisi kanan dan tulisannya cukup "Keluar"; pembaca layar tetap membaca nama lengkapnya.
+**Layar penuh.** Tombol keluar melayang di atas game: lingkaran 44px, latar Malam 70%, ikon silang Terang. Letaknya di tepi kanan, 64px dari atas, supaya tidak menutupi tombol jeda di sudut dan jauh dari jempol. Nama lengkapnya, "Keluar layar penuh", dibaca pembaca layar dan muncul saat disorot mouse.
 
 **Tautan lompat.** "Langsung ke isi", hanya terlihat saat difokus dengan keyboard.
 

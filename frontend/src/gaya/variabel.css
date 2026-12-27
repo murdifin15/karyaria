@@ -28,6 +28,9 @@
   --sudut-panel: 18px;
 
   --tepi-halaman: 16px;
+  /* Tepi yang tidak tertutup kamera saat HP dimiringkan. */
+  --tepi-kiri: max(var(--tepi-halaman), env(safe-area-inset-left, 0px));
+  --tepi-kanan: max(var(--tepi-halaman), env(safe-area-inset-right, 0px));
   --lebar-menu: 232px;
   --lebar-isi: 1600px;
 }

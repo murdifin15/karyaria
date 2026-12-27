@@ -45,20 +45,34 @@ export function Arena({ game, skorTerbaik, onSiap, onSelesai }: Props) {
     setPercobaan((n) => n + 1);
   }
 
+  const rasio = hitungRasio(game.rasio);
+  const kelas = [
+    gaya.arena,
+    rasio > 1 && gaya.melebar,
+    penuh && gaya.penuh,
+    penuh && mendatar && gaya.mendatar,
+  ];
+
   return (
     <div>
       <div
         ref={arenaRef}
-        className={`${gaya.arena} ${penuh ? gaya.penuh : ""} ${penuh && mendatar ? gaya.mendatar : ""}`}
-        style={{ "--rasio": hitungRasio(game.rasio) } as CSSProperties}
+        className={kelas.filter(Boolean).join(" ")}
+        style={{ "--rasio": rasio } as CSSProperties}
       >
         <img key="cahaya" className={gaya.cahaya} src={game.urlSampul} alt="" />
         {penuh && (
-          <div className={gaya.keluar}>
-            <Tombol onClick={keluar} aria-label="Keluar layar penuh">
-              {mendatar ? "Keluar" : "Keluar layar penuh"}
-            </Tombol>
-          </div>
+          <button
+            type="button"
+            className={gaya.keluar}
+            onClick={keluar}
+            aria-label="Keluar layar penuh"
+            title="Keluar layar penuh"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         )}
         {/* key menjaga iframe tidak dibuat ulang saat tombol di atasnya muncul. */}
         <div key="panggung" className={gaya.panggung}>

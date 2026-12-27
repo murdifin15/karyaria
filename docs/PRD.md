@@ -34,8 +34,8 @@ Asumsi yang dipakai: pemain umum semua umur, tampilan berbahasa Indonesia, HP da
 - Menandai game yang terakhir dimainkan.
 
 ### 4.2 Halaman main (`/main/:slug`)
-- Game berjalan di dalam iframe, dengan rasio layar sesuai info gamenya.
-- Tombol layar penuh. Bila browser tidak mendukungnya, area game melebar memenuhi jendela sebagai pengganti.
+- Game berjalan di dalam iframe. Game mendatar mengisi seluruh lebar halaman, dan tingginya mengikuti rasio di info gamenya selama masih muat di layar. Game tegak dan persegi selalu memakai rasionya.
+- Tombol layar penuh. Game menjadi sebesar layar di HP, laptop, dan monitor apa pun. Game tegak dan persegi menjaga rasionya hanya di layar mendatar. Bila browser tidak mendukungnya, area game melebar memenuhi jendela sebagai pengganti.
 - Di HP dan tablet, game berasio mendatar (`16:9` dan `4:3`) langsung terbuka layar penuh dan mendatar. Bila browser tidak bisa mengunci arah layar, game diputar dengan CSS selama HP masih tegak. Setelah pemain keluar, layar penuh tidak aktif lagi sendiri.
 - Game yang butuh keyboard tidak langsung layar penuh, supaya pemberitahuannya terbaca.
 - Panel info: deskripsi, cara main (keyboard dan sentuh), skor terbaik.
@@ -91,7 +91,7 @@ backend/games/<slug>/
 }
 ```
 - `kategori`: `arkade`, `puzzle`, `refleks`, `kuis`, atau `strategi`.
-- `rasio`: `16:9`, `4:3`, `1:1`, atau `9:16`.
+- `rasio`: `16:9`, `4:3`, `1:1`, atau `9:16`. Ini bentuk yang diutamakan, bukan ukuran pasti. Game harus mengikuti ukuran jendelanya.
 - `sampul` harus file `.webp` di folder game itu sendiri.
 - Semua isian wajib ada, dan nama isian yang tidak dikenal ditolak supaya salah ketik langsung ketahuan.
 - `skor.urutan`: `tertinggi` atau `terendah` (untuk game yang mengejar waktu tercepat). Game tanpa skor mengisi `"skor": null`.

@@ -111,6 +111,8 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Putar game dengan CSS bila layar tetap tegak
 - [x] Pindahkan tombol keluar ke sisi game
 - [x] Uji sentuhan di tiruan HP dan tablet, dan pastikan laptop tidak berubah
+- [x] Isi seluruh layar tanpa sisa, di HP, tablet, laptop, dan monitor lebar
+- [x] Ganti tombol keluar menjadi ikon melayang, dan jaga jaraknya dari kamera HP
 - [ ] Coba di HP Android sungguhan
 - [ ] Coba di iPhone
 

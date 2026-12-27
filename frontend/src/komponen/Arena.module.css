@@ -42,6 +42,13 @@
   border: 0;
 }
 
+/* Game yang melebar mengisi seluruh lebar halaman, walau bentuknya jadi sedikit lebih
+   panjang dari rasionya di monitor lebar. */
+.melebar .game {
+  width: 100%;
+  max-height: var(--tinggi-game);
+}
+
 /* Ke dalam, karena bagian luar area game terpotong. */
 .game:focus-visible {
   outline-offset: -3px;
@@ -77,58 +84,86 @@
   gap: var(--jarak-2);
 }
 
+/* Layar penuh: game sebesar layar, apa pun bentuk layarnya. */
 .penuh {
-  --tinggi-game: calc(100dvh - 60px);
-
   position: fixed;
   inset: 0;
   z-index: 2;
-  display: grid;
-  grid-template-rows: 60px 1fr;
   border-radius: 0;
 }
 
+.penuh .game {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+/* Game tegak atau persegi akan terlalu lebar di layar mendatar, jadi rasionya dijaga. */
+@media (orientation: landscape) {
+  .penuh:not(.melebar) .game {
+    width: min(100%, 100dvh * var(--rasio));
+    height: auto;
+    aspect-ratio: var(--rasio);
+  }
+}
+
+/* Melayang di atas game. Sudut kanan atas dikosongkan, karena game biasa menaruh
+   tombol jeda di sana. env() menjauhkannya dari kamera dan sudut layar HP. */
 .keluar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding-inline: var(--jarak-2);
+  --aman-kanan: env(safe-area-inset-right, 0px);
+
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 64px);
+  right: calc(var(--aman-kanan) + var(--jarak-2));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--malam) 70%, transparent);
+  cursor: pointer;
+  transition: background-color 120ms;
 }
 
-/* HP dan tablet: game setinggi layar, tombol keluar di sisi kanan. */
-.mendatar {
-  --tinggi-game: 100dvh;
-
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+.keluar svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--terang);
+  stroke-width: 2.25;
+  stroke-linecap: round;
 }
 
-.mendatar .panggung {
-  grid-area: 1 / 1;
+/* Garis gelap di luar garis fokus, supaya tetap terlihat di atas game yang terang. */
+.keluar:focus-visible {
+  box-shadow: 0 0 0 8px var(--malam);
 }
 
-.mendatar .keluar {
-  grid-area: 1 / 2;
-  align-items: flex-start;
-  padding: var(--jarak-2);
-}
-
-/* Lebih ramping, karena setiap piksel di sini mengecilkan game di HP kecil. */
-.mendatar .keluar button {
-  padding-inline: var(--jarak-2);
-  font-size: var(--ukuran-keterangan);
+@media (hover: hover) {
+  .keluar:hover {
+    background: var(--malam);
+  }
 }
 
 /* Layarnya masih tegak, karena browser tidak bisa mengunci arahnya. Area game diputar
    seperempat putaran, dan kembali biasa begitu HP dimiringkan. */
 @media (orientation: portrait) {
   .mendatar {
-    --tinggi-game: 100dvw;
-
     inset: 0 auto auto 0;
     width: 100dvh;
     height: 100dvw;
     transform: translateX(100dvw) rotate(90deg);
     transform-origin: 0 0;
+  }
+
+  /* Sisi kanan game sekarang berada di sisi bawah HP. Jarak atasnya sengaja tetap, karena
+     game bisa membaca nilai env() yang sama dan ikut menurunkan tombol jedanya. */
+  .mendatar .keluar {
+    --aman-kanan: env(safe-area-inset-bottom, 0px);
   }
 }
 
