@@ -4,6 +4,7 @@ import type { Game } from "../game.ts";
 import { useDaftarGame } from "../komponen/Kerangka.tsx";
 import { Pesan } from "../komponen/Pesan.tsx";
 import { TautanTombol, Tombol } from "../komponen/Tombol.tsx";
+import { siapkanLayar } from "../layar-penuh.ts";
 import { penyimpanan, useRiwayat } from "../penyimpanan.ts";
 import { tulisSkor, tulisWaktu, type Catatan } from "../riwayat.ts";
 import gaya from "./Riwayat.module.css";
@@ -106,7 +107,7 @@ function Baris({ game, catatan }: { game: Game; catatan: Catatan }) {
   return (
     <li className={gaya.baris}>
       <img className={gaya.sampul} src={game.urlSampul} alt="" width={56} height={56} />
-      <Link className={gaya.judul} to={`/main/${game.slug}`}>
+      <Link className={gaya.judul} to={`/main/${game.slug}`} onClick={() => siapkanLayar(game)}>
         {game.judul}
       </Link>
       <dl className={gaya.angka}>

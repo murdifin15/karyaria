@@ -36,6 +36,8 @@ Asumsi yang dipakai: pemain umum semua umur, tampilan berbahasa Indonesia, HP da
 ### 4.2 Halaman main (`/main/:slug`)
 - Game berjalan di dalam iframe, dengan rasio layar sesuai info gamenya.
 - Tombol layar penuh. Bila browser tidak mendukungnya, area game melebar memenuhi jendela sebagai pengganti.
+- Di HP dan tablet, game berasio mendatar (`16:9` dan `4:3`) langsung terbuka layar penuh dan mendatar. Bila browser tidak bisa mengunci arah layar, game diputar dengan CSS selama HP masih tegak. Setelah pemain keluar, layar penuh tidak aktif lagi sendiri.
+- Game yang butuh keyboard tidak langsung layar penuh, supaya pemberitahuannya terbaca.
 - Panel info: deskripsi, cara main (keyboard dan sentuh), skor terbaik.
 - Pesan jelas dan tombol muat ulang bila game tidak siap dalam 10 detik.
 - Alamat game yang tidak dikenal menampilkan halaman "Game tidak ditemukan".

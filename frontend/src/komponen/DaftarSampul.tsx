@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Game } from "../game.ts";
+import { siapkanLayar } from "../layar-penuh.ts";
 import { NAMA_KATEGORI } from "../saring.ts";
 import gaya from "./DaftarSampul.module.css";
 
@@ -15,7 +16,7 @@ export function DaftarSampul({ games, jumlahSemua, terakhirMain }: Props) {
     <ul className={gaya.daftar} data-jumlah={Math.min(jumlahSemua, 4)}>
       {games.map((game, i) => (
         <li key={game.slug}>
-          <Link className={gaya.game} to={`/main/${game.slug}`}>
+          <Link className={gaya.game} to={`/main/${game.slug}`} onClick={() => siapkanLayar(game)}>
             <img
               className={gaya.sampul}
               src={game.urlSampul}

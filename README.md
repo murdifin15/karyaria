@@ -172,6 +172,7 @@ Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan 
 - Semua alamat file di dalam game relatif, misalnya `gambar/bola.png`, bukan `/gambar/bola.png`. Bila game dibuat dengan Vite, isi `base: "./"` di konfigurasinya.
 - Game tidak memakai `localStorage` atau cookie, karena keduanya diblokir. Kirim skor lewat `selesai`.
 - Tampilannya mengikuti ukuran jendela, dari lebar 320px sampai layar penuh.
+- Game berasio `16:9` atau `4:3` langsung terbuka mendatar di HP. Game tidak perlu memutar layarnya sendiri.
 - Bisa dimainkan dengan sentuhan. Bila tidak, isi `"sentuh": null`, lalu pemain HP diberi tahu.
 - Tombol panah dan Spasi memanggil `event.preventDefault()`, supaya halaman tidak ikut bergulir.
 - Dicoba di laptop dan di HP.

@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { useParams } from "react-router";
 import { useData } from "../ambil-data.ts";
 import type { Game } from "../game.ts";
 import { Arena } from "../komponen/Arena.tsx";
 import { Pesan } from "../komponen/Pesan.tsx";
 import { TautanTombol, Tombol } from "../komponen/Tombol.tsx";
+import { tutupPenuh } from "../layar-penuh.ts";
 import { penyimpanan, useRiwayat } from "../penyimpanan.ts";
 import { catatMain, catatSkor, tulisSkor } from "../riwayat.ts";
 import gaya from "./Main.module.css";
@@ -11,6 +13,12 @@ import gaya from "./Main.module.css";
 export function Main() {
   const { slug = "" } = useParams();
   const game = useData<Game>(`/api/games/${encodeURIComponent(slug)}`);
+
+  // Layar penuh sudah diminta saat sampul diketuk. Bila gamenya gagal dibuka, batalkan.
+  const batal = game.jenis === "gagal" || game.jenis === "tidak-ada";
+  useEffect(() => {
+    if (batal) tutupPenuh();
+  }, [batal]);
 
   switch (game.jenis) {
     case "memuat":

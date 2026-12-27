@@ -122,6 +122,18 @@ Kategori hanya muncul di halaman katalog pada mobile, supaya game mendapat ruang
 
 Tinggi game dibatasi supaya tombol di bawahnya terlihat tanpa menggulir. Di mobile semuanya satu lajur.
 
+### Layar penuh di HP dan tablet, game mendatar
+
+```
++-----------------------------------+--------+
+|                                   |[Keluar]|
+|        game setinggi layar        | cahaya |
+|                                   | layar  |
++-----------------------------------+--------+
+```
+
+Game mendapat seluruh tinggi layar. Bila layar masih tegak, seluruh susunan ini diputar seperempat putaran.
+
 ### Riwayat
 Satu panel Rangka berisi daftar baris: sampul kecil, judul, skor terbaik, skor terakhir, waktu main. Di mobile, skor turun ke bawah judul.
 
@@ -139,7 +151,7 @@ Satu panel Rangka berisi daftar baris: sampul kecil, judul, skor terbaik, skor t
 
 **Panel pesan.** Latar Rangka, untuk kesalahan dan alamat yang tidak ditemukan. Berisi judul, satu kalimat, dan satu tombol utama.
 
-**Layar penuh.** Tombol "Keluar layar penuh" di kanan atas, di luar game, supaya tidak tersentuh saat bermain.
+**Layar penuh.** Tombol "Keluar layar penuh" di kanan atas, di luar game, supaya tidak tersentuh saat bermain. Pada game mendatar di HP dan tablet, tombolnya pindah ke sisi kanan dan tulisannya cukup "Keluar"; pembaca layar tetap membaca nama lengkapnya.
 
 **Tautan lompat.** "Langsung ke isi", hanya terlihat saat difokus dengan keyboard.
 

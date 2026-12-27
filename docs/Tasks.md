@@ -106,6 +106,16 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Tayangkan di https://lapakgame.murdifin15.workers.dev dan cek di Chrome, Edge, dan Firefox
 - [ ] Cek web yang sudah tayang di HP sungguhan
 
+## 11. Game langsung mendatar di HP
+- [x] Buka layar penuh saat sampul diketuk, dan kunci arah layar bila browser mendukung
+- [x] Putar game dengan CSS bila layar tetap tegak
+- [x] Pindahkan tombol keluar ke sisi game
+- [x] Uji sentuhan di tiruan HP dan tablet, dan pastikan laptop tidak berubah
+- [ ] Coba di HP Android sungguhan
+- [ ] Coba di iPhone
+
+**Selesai bila:** di HP yang tegak, mengetuk game di katalog langsung menampilkannya mendatar memenuhi layar.
+
 ## Setelah MVP (jangan dikerjakan dulu)
 - Game sungguhan pertama
 - Domain sendiri, dan menguji di Safari

@@ -95,6 +95,43 @@
   padding-inline: var(--jarak-2);
 }
 
+/* HP dan tablet: game setinggi layar, tombol keluar di sisi kanan. */
+.mendatar {
+  --tinggi-game: 100dvh;
+
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto;
+}
+
+.mendatar .panggung {
+  grid-area: 1 / 1;
+}
+
+.mendatar .keluar {
+  grid-area: 1 / 2;
+  align-items: flex-start;
+  padding: var(--jarak-2);
+}
+
+/* Lebih ramping, karena setiap piksel di sini mengecilkan game di HP kecil. */
+.mendatar .keluar button {
+  padding-inline: var(--jarak-2);
+  font-size: var(--ukuran-keterangan);
+}
+
+/* Layarnya masih tegak, karena browser tidak bisa mengunci arahnya. Area game diputar
+   seperempat putaran, dan kembali biasa begitu HP dimiringkan. */
+@media (orientation: portrait) {
+  .mendatar {
+    --tinggi-game: 100dvw;
+
+    inset: 0 auto auto 0;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translateX(100dvw) rotate(90deg);
+    transform-origin: 0 0;
+  }
+}
+
 @media (min-width: 900px) {
   .arena:not(.penuh) {
     --tinggi-game: max(320px, calc(100dvh - 266px));

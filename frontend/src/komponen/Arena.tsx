@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Game } from "../game.ts";
-import { useLayarPenuh } from "../layar-penuh.ts";
+import { hitungRasio, langsungPenuh, tampilMendatar, useLayarPenuh } from "../layar-penuh.ts";
 import gaya from "./Arena.module.css";
 import { BingkaiGame } from "./BingkaiGame.tsx";
 import { Pesan } from "./Pesan.tsx";
@@ -21,7 +21,9 @@ export function Arena({ game, skorTerbaik, onSiap, onSelesai }: Props) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [status, setStatus] = useState<"memuat" | "siap" | "gagal">("memuat");
   const [percobaan, setPercobaan] = useState(1);
-  const { penuh, masuk, keluar } = useLayarPenuh(arenaRef);
+  // Ditentukan sekali saat game dibuka. Setelah pemain keluar, layar penuh tidak aktif lagi sendiri.
+  const [mendatar] = useState(() => tampilMendatar(game));
+  const { penuh, masuk, keluar } = useLayarPenuh(arenaRef, { mendatar, awal: langsungPenuh(game) });
   const siap = status === "siap";
 
   useEffect(() => {
@@ -43,19 +45,19 @@ export function Arena({ game, skorTerbaik, onSiap, onSelesai }: Props) {
     setPercobaan((n) => n + 1);
   }
 
-  const [lebar, tinggi] = game.rasio.split(":").map(Number) as [number, number];
-
   return (
     <div>
       <div
         ref={arenaRef}
-        className={`${gaya.arena} ${penuh ? gaya.penuh : ""}`}
-        style={{ "--rasio": lebar / tinggi } as CSSProperties}
+        className={`${gaya.arena} ${penuh ? gaya.penuh : ""} ${penuh && mendatar ? gaya.mendatar : ""}`}
+        style={{ "--rasio": hitungRasio(game.rasio) } as CSSProperties}
       >
         <img key="cahaya" className={gaya.cahaya} src={game.urlSampul} alt="" />
         {penuh && (
           <div className={gaya.keluar}>
-            <Tombol onClick={keluar}>Keluar layar penuh</Tombol>
+            <Tombol onClick={keluar} aria-label="Keluar layar penuh">
+              {mendatar ? "Keluar" : "Keluar layar penuh"}
+            </Tombol>
           </div>
         )}
         {/* key menjaga iframe tidak dibuat ulang saat tombol di atasnya muncul. */}
