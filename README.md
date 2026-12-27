@@ -56,6 +56,7 @@ frontend/
     komponen/   bagian yang dipakai berulang
     gaya/       warna, huruf, dan jarak
   test/
+sumber-game/      tempat membuat game yang punya proses build sendiri
 docs/             dokumen perencanaan
 wrangler.jsonc    pengaturan Cloudflare
 ```
