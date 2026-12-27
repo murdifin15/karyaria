@@ -8,11 +8,11 @@
   list-style: none;
 }
 
-/* Satu game mendapat sampul lebar, supaya halaman tidak terasa kosong. */
+/* Satu game di HP mendapat sampul selebar layar. */
 .daftar[data-jumlah="1"] {
   --rasio-sampul: 16 / 9;
 
-  grid-template-columns: minmax(0, 960px);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .game {
@@ -67,19 +67,16 @@
   line-height: 1.45;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .daftar {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: var(--jarak-6) var(--jarak-5);
   }
 
-  .daftar[data-jumlah="2"] {
+  /* Satu sampai tiga game: selalu tiga lajur, jadi ukuran sampulnya tetap walau game bertambah. */
+  .daftar:not([data-jumlah="4"]) {
     --rasio-sampul: 4 / 3;
 
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .daftar[data-jumlah="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 360px));
   }
 }

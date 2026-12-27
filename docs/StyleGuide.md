@@ -12,7 +12,7 @@ Lapakgame tampil seperti layar utama konsol game: menu di kiri, sampul tinggi be
 1. **Sampul yang bicara.** Platform tidak punya warna aksen. Kalau ada warna, itu dari game.
 2. **Putih berarti bisa ditekan atau sedang dipilih.** Tombol utama, bingkai fokus, dan bingkai sorot memakai putih yang sama.
 3. **Beda terang, bukan garis.** Bagian dipisahkan oleh tingkat gelap-terang dan jarak, tanpa bayangan dan hampir tanpa garis.
-4. **Tidak pernah terlihat kosong.** Katalog menyesuaikan ukuran sampul dengan jumlah game.
+4. **Sampul tidak pernah memenuhi layar.** Ruang kosong lebih baik daripada satu sampul raksasa. Sampulnya sedikit lebih besar selama game masih kurang dari empat.
 
 ## 2. Warna
 
@@ -60,7 +60,7 @@ Teks rata kiri. Panjang baris maksimal 65 karakter. Tidak ada label huruf besar 
 - Sudut mengikuti ukuran benda: menu dan tombol 10px, sampul 14px, panel dan area game 18px. Layar penuh 0.
 - Menu samping 232px. Isi maksimal 1600px. Tepi halaman 16px di mobile, 32px di desktop.
 - Target sentuh minimal 44 x 44px.
-- Perubahan tata letak pada lebar 900px. Di bawah itu, menu pindah ke atas.
+- Perubahan tata letak pada lebar 900px. Di bawah itu, menu pindah ke atas. Lajur sampul berubah pada 600px.
 
 ## 5. Tata letak
 
@@ -82,12 +82,11 @@ Teks rata kiri. Panjang baris maksimal 65 karakter. Tidak ada label huruf besar 
 
 Ukuran sampul mengikuti jumlah seluruh game, bukan jumlah hasil pencarian, supaya tata letak tidak berubah saat mengetik.
 
-| Jumlah game | Desktop | Mobile |
+| Jumlah game | Lebar 600px ke atas | Di bawah 600px |
 |---|---|---|
 | 0 | Satu gambar besar: "Game pertama sedang dibuat" | Sama |
-| 1 | Satu sampul lebar 16:9 | Sama |
-| 2 | Dua lajur, sampul 4:3 | Dua lajur, 3:4 |
-| 3 | Tiga lajur, sampul 3:4 | Dua lajur, 3:4 |
+| 1 | Tiga lajur, maksimal 360px, sampul 4:3 | Satu sampul selebar layar, 16:9 |
+| 2 atau 3 | Sama, jadi ukuran sampul tidak berubah saat game bertambah | Dua lajur, 3:4 |
 | 4 atau lebih | Sebanyak yang muat, minimal 200px, sampul 3:4 | Dua lajur, 3:4 |
 
 ### Katalog, mobile
