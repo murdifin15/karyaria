@@ -165,7 +165,7 @@ Contoh app:
 ```
 - Untuk web, isi `"jenis": "web"`, dan ganti `unduhan` dengan `"tautan": "https://..."`.
 - Semua alamat harus `https://`. Semua isian wajib ada, dan `gambar` boleh `[]`.
-- APK disimpan di GitHub Releases, karena Cloudflare membatasi satu file maksimal 25 MB.
+- APK disimpan di GitHub Releases, supaya repositori dan situsnya tetap ringan.
 - Slug tidak boleh sama dengan slug game. Bila sama, karya itu dilewati dan alasannya muncul di terminal.
 
 ## 7. Rekomendasi Stack
@@ -216,15 +216,15 @@ lapakgame/
 - Backend membaca dan memeriksa semua `game.json` dan `karya.json` saat dinyalakan. Karya yang infonya salah dilewati, dan terminal menampilkan nama folder serta kesalahannya. Karya lain tetap tampil.
 - Saat pengembangan, Vite meneruskan `/api`, `/games`, dan gambar di `/karya` ke backend.
 - Dengan `npm start`, Express juga menyajikan hasil build frontend, sehingga cukup satu server.
-- **Hosting: Cloudflare Workers.** Dipilih karena selalu menyala, file dikirim gratis tanpa batas permintaan, dan boleh untuk situs komersial. Di sana `worker.ts` menggantikan Express dengan jawaban yang sama, dan daftar karya dimasukkan saat build karena Worker tidak bisa membaca folder. Setiap perubahan alamat `/api` harus dibuat di `app.ts` dan `worker.ts`.
-- SQLite di tahap 2 diganti Cloudflare D1, yang juga berbasis SQLite.
+- **Hosting: Vercel**, sejak 30 Desember 2026. Situsnya hanya berisi file: daftar karya ditulis saat build, dan `vercel.json` mengarahkan `/api` ke file itu. Tidak ada program server yang perlu dijaga sama dengan Express. Sebelumnya memakai Cloudflare Workers.
+- Tahap 2 (login dan leaderboard) membutuhkan server dan database. Pilihannya dibahas saat tahap itu dimulai.
 
 ### Yang ikut berganti nama dan yang tidak
 
 | Bagian | Menjadi Karyaria? | Alasan |
 |---|---|---|
 | Nama di situs, judul tab, README, dokumen | Ya | Itulah yang dilihat orang |
-| Alamat `lapakgame.murdifin15.workers.dev` dan nama Worker | Tidak | Tautan yang sudah dibagikan akan putus. Dibahas lagi saat domain dibeli. |
+| Alamat situs | Ya, alamat baru di Vercel | Alamat lama `lapakgame.murdifin15.workers.dev` tidak lagi diperbarui. Skor di alamat lama tidak ikut pindah. |
 | Repositori GitHub dan folder proyek | Ya, `karyaria` dan `Karyaria` | Diputuskan 30 Desember 2026. Repo dan folder lama sudah dihapus |
 | `sumber: "lapakgame"` pada pesan game | Tidak | Pacuan Kuda berhenti tersambung |
 | `lapakgame:riwayat` di browser pemain | Tidak | Skor pemain akan hilang |
@@ -247,7 +247,7 @@ Di dalam Pacuan Kuda ada satu kalimat yang menyebut "menu Lapakgame". Itu diubah
 3. Satu folder web dan satu folder app untuk uji muncul di katalog dan halaman info tanpa mengubah kode, lalu dihapus lagi.
 4. `karya.json` yang rusak tidak membuat web berhenti bekerja.
 5. `/web` dan `/app` menampilkan "Segera hadir" selama belum ada isinya.
-6. Jawaban `/api` sama di Express dan di Cloudflare.
+6. Jawaban `/api` sama di Express dan di situs yang tayang.
 7. Syarat kualitas di bagian 9 terpenuhi, kecuali uji Safari yang dicatat terpisah.
 
 ## 11. Risiko
@@ -255,7 +255,7 @@ Di dalam Pacuan Kuda ada satu kalimat yang menyebut "menu Lapakgame". Itu diubah
 | Risiko | Penanganan |
 |---|---|
 | Etalase terlihat kosong karena karyanya baru satu | "Segera hadir" punya gambar sendiri. Penyelesaian sebenarnya adalah menambah karya; Bima-Nesia sudah online dan bisa dipasang kapan saja. |
-| Situs tidak bisa dibuka lewat kuota di HP kamu, padahal lewat Wi-Fi bisa. Dugaan terkuat: jaringan itu menahan nama `workers.dev`. | Kemungkinan selesai dengan domain sendiri. Belum dibuktikan. |
+| Situs tidak bisa dibuka lewat kuota di HP kamu, padahal lewat Wi-Fi bisa. Dugaan terkuat: jaringan itu menahan nama `workers.dev`. | Pindah ke Vercel. Perlu dibuktikan dengan membuka alamat barunya lewat kuota. |
 | Tautan web atau APK mati | Alamatnya diperiksa saat karya dipasang |
 | Android memperingatkan pengunjung saat memasang APK | Dijelaskan di halaman info |
 | Aturan sambungan berubah setelah banyak game dibuat | Setiap pesan membawa nomor `versi` |

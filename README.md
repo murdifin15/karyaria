@@ -19,7 +19,7 @@ Dibuat dengan React, Vite, Express, dan TypeScript.
 
 ## Menjalankan
 
-Butuh [Node.js](https://nodejs.org) 24 atau lebih baru.
+Butuh [Node.js](https://nodejs.org) 24.
 
 ```sh
 git clone https://github.com/murdifin15/karyaria.git
@@ -40,8 +40,7 @@ Buka http://localhost:5400. Hentikan dengan Ctrl+C. Lihat cara [menambah game](#
 | `npm run cek` | Memeriksa tipe TypeScript |
 | `npm test` | Menjalankan pengujian |
 | `npm run build` | Membuat hasil build frontend di `frontend/dist` |
-| `npm run build:cloudflare` | Mengumpulkan situs dan semua karya di `dist`, siap untuk Cloudflare |
-| `npm run cloudflare` | Menjalankan simulasi Cloudflare di http://localhost:4600 |
+| `npm run build:vercel` | Mengumpulkan situs dan semua karya di `dist`, siap untuk Vercel |
 
 Hentikan `npm run dev` sebelum `npm start`, karena keduanya memakai port 4400. Untuk `start:wifi`, buka alamat "Dari HP" yang muncul di terminal, dan pakai hanya di Wi-Fi yang kamu percaya. Bila Windows bertanya soal firewall, izinkan untuk jaringan privat.
 
@@ -60,22 +59,21 @@ frontend/
     gaya/       warna, huruf, dan jarak
   test/
 docs/             dokumen perencanaan
-wrangler.jsonc    pengaturan Cloudflare
+vercel.json       pengaturan Vercel
 ```
 
 - [PRD](docs/PRD.md): apa yang dibangun dan aturan sambungan game.
 - [StyleGuide](docs/StyleGuide.md): warna, huruf, dan tata letak.
 - [Tasks](docs/Tasks.md): kemajuan dan rencana berikutnya.
 
-## Menayangkan di Cloudflare
+## Menayangkan di Vercel
 
-Situs dan semua karya tayang di satu Cloudflare Worker, cukup dengan paket gratis. File dikirim langsung oleh Cloudflare, dan [worker.ts](backend/src/worker.ts) menggantikan Express untuk alamat `/api`. Pengaturannya ada di [wrangler.jsonc](wrangler.jsonc).
+Situs yang tayang hanya berisi file, tanpa program server. `npm run build:vercel` mengumpulkan semuanya di `dist`, termasuk daftar karya di `dist/data`, dan [vercel.json](vercel.json) mengarahkan `/api` ke sana. Express hanya dipakai di laptop.
 
-1. Coba dulu dengan `npm run cloudflare`.
-2. Di [dashboard Cloudflare](https://dash.cloudflare.com), buat Worker baru dengan mengimpor repositori GitHub ini.
-3. Isi nama Worker `lapakgame`, build command `npm run build:cloudflare`, dan deploy command `npx wrangler deploy`.
+1. Di [dashboard Vercel](https://vercel.com/new), impor repositori GitHub ini.
+2. Biarkan semua pengaturannya, karena sudah dibaca dari `vercel.json`. Tekan Deploy.
 
-Setelah itu, setiap unggahan ke cabang `main` ikut memperbarui web. Satu file maksimal 25 MB; build berhenti dan menyebutkan nama filenya bila ada yang lebih besar.
+Setelah itu, setiap unggahan ke cabang `main` ikut memperbarui web.
 
 ## Cara menambah game
 

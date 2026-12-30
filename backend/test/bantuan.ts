@@ -78,7 +78,7 @@ export async function pasangKarya(
   });
 }
 
-/** Satu game, satu web, dan satu app, untuk menguji Express dan Worker dengan isi yang sama. */
+/** Satu game, satu web, dan satu app, untuk menguji Express dan hasil build dengan isi yang sama. */
 export async function buatKatalogContoh() {
   const folder = { folderGames: await buatFolder(), folderKarya: await buatFolder() };
   await pasangGame(folder.folderGames, "injak-petak");

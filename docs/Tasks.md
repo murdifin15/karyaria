@@ -1,6 +1,6 @@
 # Tasks: Karyaria
 
-**Sekarang: tahap 12 selesai, izin tayang diberikan 30 Desember 2026.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
+**Sekarang: tahap 13, pindah ke Vercel.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
 
 **Status: MVP selesai, 27 Desember 2026.** Uji Safari dicatat terpisah di bagian "Nanti".
 
@@ -161,6 +161,18 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Tunjukkan hasilnya, lalu minta izin commit dan push
 
 **Selesai bila:** ketujuh syarat di PRD bagian 10 terpenuhi.
+
+## 13. Pindah ke Vercel
+- [x] Pisahkan repo: `karyaria` untuk etalase, dan `pacuan-kuda` untuk kode gamenya
+- [x] Ganti program Cloudflare dengan hasil build yang hanya berisi file
+- [x] Uji: data sama dengan jawaban Express, dan alamat halaman sama dengan `vercel.json`
+- [ ] Hubungkan repo ke Vercel, lalu tayangkan
+- [ ] Mainkan Pacuan Kuda sampai selesai di alamat baru
+- [ ] Buka alamat baru di HP lewat kuota
+- [ ] Pasang versi Pacuan Kuda terbaru
+- [ ] Ganti alamat situs di README kedua repo, lalu putuskan nasib alamat Cloudflare
+
+**Selesai bila:** situs terbuka di HP lewat kuota, dan push ke `main` memperbaruinya.
 
 ## Nanti (jangan dikerjakan dulu)
 - Karya web pertama (Bima-Nesia sudah online) dan app pertama

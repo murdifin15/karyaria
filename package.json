@@ -9,7 +9,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "workspaces": [
     "backend",
@@ -19,14 +19,12 @@
     "dev": "concurrently --kill-others --names backend,frontend --prefix-colors green,yellow \"npm run dev -w backend\" \"npm run dev -w frontend\"",
     "cek": "npm run cek --workspaces",
     "build": "npm run build -w frontend",
-    "build:cloudflare": "npm run build && node backend/src/buat-cloudflare.ts",
-    "cloudflare": "npm run build:cloudflare && wrangler dev --port 4600",
+    "build:vercel": "npm run build && node backend/src/buat-vercel.ts",
     "test": "npm test --workspaces",
     "start": "npm run build && npm start -w backend",
     "start:wifi": "npm run build && npm start -w backend -- --wifi"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0",
-    "wrangler": "^4.177.0"
+    "concurrently": "^10.1.0"
   }
 }
