@@ -5,7 +5,7 @@
   "description": "Karyaria, etalase karya digital: game, web, dan app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/murdifin15/lapakgame.git"
+    "url": "git+https://github.com/murdifin15/karyaria.git"
   },
   "type": "module",
   "engines": {

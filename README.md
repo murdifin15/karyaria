@@ -1,6 +1,6 @@
 # Karyaria
 
-[![Periksa](https://github.com/murdifin15/lapakgame/actions/workflows/periksa.yml/badge.svg)](https://github.com/murdifin15/lapakgame/actions/workflows/periksa.yml)
+[![Periksa](https://github.com/murdifin15/karyaria/actions/workflows/periksa.yml/badge.svg)](https://github.com/murdifin15/karyaria/actions/workflows/periksa.yml)
 
 Etalase karya digital buatan sendiri: game, web, dan app. Pengunjung memilih karya lalu langsung mencobanya, tanpa daftar. Pembuat karya cukup menambah satu folder, tanpa mengubah kode platform.
 
@@ -13,7 +13,7 @@ Etalase karya digital buatan sendiri: game, web, dan app. Pengunjung memilih kar
 - **Skor dan riwayat** tersimpan di browser pemain.
 - **Game terisolasi.** Tiap game berjalan di iframe terkunci, jadi game yang rusak tidak ikut merusak web.
 
-Dulu bernama Lapakgame. Nama lama masih dipakai di alamat web, repositori, dan sambungan game, supaya tautan dan game yang sudah ada tetap bekerja.
+Dulu bernama Lapakgame. Nama lama masih dipakai di alamat web dan sambungan game, supaya tautan dan game yang sudah ada tetap bekerja.
 
 Dibuat dengan React, Vite, Express, dan TypeScript.
 
@@ -22,8 +22,8 @@ Dibuat dengan React, Vite, Express, dan TypeScript.
 Butuh [Node.js](https://nodejs.org) 24 atau lebih baru.
 
 ```sh
-git clone https://github.com/murdifin15/lapakgame.git
-cd lapakgame
+git clone https://github.com/murdifin15/karyaria.git
+cd karyaria
 npm install
 npm run dev
 ```
@@ -59,7 +59,6 @@ frontend/
     komponen/   bagian yang dipakai berulang
     gaya/       warna, huruf, dan jarak
   test/
-sumber-game/      tempat membuat game yang punya proses build sendiri
 docs/             dokumen perencanaan
 wrangler.jsonc    pengaturan Cloudflare
 ```

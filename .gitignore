@@ -16,3 +16,6 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Kode sumber tiap game punya repo sendiri. Yang masuk ke repo ini hanya hasil jadinya, di backend/games.
+/Game/

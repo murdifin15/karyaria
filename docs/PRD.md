@@ -225,7 +225,7 @@ lapakgame/
 |---|---|---|
 | Nama di situs, judul tab, README, dokumen | Ya | Itulah yang dilihat orang |
 | Alamat `lapakgame.murdifin15.workers.dev` dan nama Worker | Tidak | Tautan yang sudah dibagikan akan putus. Dibahas lagi saat domain dibeli. |
-| Repositori GitHub dan folder proyek | Tidak | Menunggu keputusanmu |
+| Repositori GitHub dan folder proyek | Ya, `karyaria` dan `Karyaria` | Diputuskan 30 Desember 2026. Repo dan folder lama sudah dihapus |
 | `sumber: "lapakgame"` pada pesan game | Tidak | Pacuan Kuda berhenti tersambung |
 | `lapakgame:riwayat` di browser pemain | Tidak | Skor pemain akan hilang |
 | Alamat `/main/:slug` dan `/riwayat` | Tidak | Tautan lama tetap bekerja |
