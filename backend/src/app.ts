@@ -1,18 +1,18 @@
 import compression from "compression";
 import express, { type ErrorRequestHandler } from "express";
 import path from "node:path";
-import type { Game } from "./game.ts";
+import type { Karya } from "./karya.ts";
+import type { FolderKatalog } from "./katalog.ts";
 import { ALAMAT_HALAMAN } from "./rute.ts";
 
-type Pilihan = {
-  games: Game[];
-  folderGames: string;
+type Pilihan = FolderKatalog & {
+  karya: Karya[];
   /** Hasil build frontend. Dikosongkan saat pengembangan, karena Vite yang menyajikannya. */
   folderWeb?: string;
 };
 
 // Dipisah dari server.ts supaya bisa diuji dengan folder game buatan.
-export function buatApp({ games, folderGames, folderWeb }: Pilihan) {
+export function buatApp({ karya, folderGames, folderKarya, folderWeb }: Pilihan) {
   const app = express();
   app.disable("x-powered-by");
   app.use(compression());
@@ -21,17 +21,17 @@ export function buatApp({ games, folderGames, folderWeb }: Pilihan) {
     res.json({ status: "ok", waktuServer: new Date().toISOString() });
   });
 
-  app.get("/api/games", (_req, res) => {
-    res.json({ games });
+  app.get("/api/karya", (_req, res) => {
+    res.json({ karya });
   });
 
-  app.get("/api/games/:slug", (req, res) => {
-    const game = games.find(({ slug }) => slug === req.params.slug);
-    if (!game) {
-      res.status(404).json({ pesan: "Game tidak ditemukan" });
+  app.get("/api/karya/:slug", (req, res) => {
+    const satu = karya.find(({ slug }) => slug === req.params.slug);
+    if (!satu) {
+      res.status(404).json({ pesan: "Karya tidak ditemukan" });
       return;
     }
-    res.json(game);
+    res.json(satu);
   });
 
   app.use(
@@ -42,6 +42,9 @@ export function buatApp({ games, folderGames, folderWeb }: Pilihan) {
       setHeaders: (res) => res.setHeader("Access-Control-Allow-Origin", "*"),
     }),
   );
+
+  // Hanya gambar. /karya/nama tanpa nama file adalah halaman info, yang dijawab pasangWeb.
+  app.use("/karya", express.static(folderKarya, { index: false, redirect: false }));
 
   if (folderWeb) pasangWeb(app, folderWeb);
 

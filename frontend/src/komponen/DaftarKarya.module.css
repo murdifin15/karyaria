@@ -1,5 +1,5 @@
 .daftar {
-  --rasio-sampul: 3 / 4;
+  --rasio-sampul: 1;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8,14 +8,14 @@
   list-style: none;
 }
 
-/* Satu game di HP mendapat sampul selebar layar. */
+/* Satu karya di HP mendapat sampul selebar layar. */
 .daftar[data-jumlah="1"] {
   --rasio-sampul: 16 / 9;
 
   grid-template-columns: minmax(0, 1fr);
 }
 
-.game {
+.karya {
   display: block;
   border-radius: var(--sudut-sampul);
   text-decoration: none;
@@ -23,28 +23,25 @@
 
 .sampul {
   width: 100%;
-  height: auto; /* atribut height di <img> akan mengalahkan aspect-ratio */
   aspect-ratio: var(--rasio-sampul);
   margin-block-end: var(--jarak-3);
   border-radius: var(--sudut-sampul);
-  object-fit: cover;
-  background: var(--rangka);
   outline: 3px solid transparent;
   outline-offset: 3px;
   transition: outline-color 120ms;
 }
 
 /* Bingkai pilihan mengelilingi sampul saja, seperti di layar konsol. */
-.game:focus-visible {
+.karya:focus-visible {
   outline: none;
 }
 
-.game:focus-visible .sampul {
+.karya:focus-visible .sampul {
   outline-color: var(--terang);
 }
 
 @media (hover: hover) {
-  .game:hover .sampul {
+  .karya:hover .sampul {
     outline-color: var(--terang);
   }
 }
@@ -69,11 +66,13 @@
 
 @media (min-width: 600px) {
   .daftar {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    --rasio-sampul: 4 / 3;
+
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: var(--jarak-6) var(--jarak-5);
   }
 
-  /* Satu sampai tiga game: selalu tiga lajur, jadi ukuran sampulnya tetap walau game bertambah. */
+  /* Satu sampai tiga karya: selalu tiga lajur, jadi ukuran sampulnya tetap walau karya bertambah. */
   .daftar:not([data-jumlah="4"]) {
     --rasio-sampul: 4 / 3;
 

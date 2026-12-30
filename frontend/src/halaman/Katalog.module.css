@@ -1,7 +1,7 @@
 .pembuka {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--jarak-3) var(--jarak-5);
   margin-block-end: var(--jarak-5);
@@ -25,6 +25,39 @@
 .cari::placeholder {
   color: var(--redup);
   opacity: 1;
+}
+
+.sambutan {
+  margin-block-start: var(--jarak-2);
+  color: var(--redup);
+  text-wrap: balance;
+}
+
+.kategori {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jarak-2);
+  margin-block-end: var(--jarak-5);
+  padding: 0;
+  list-style: none;
+}
+
+.kategori a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--jarak-3);
+  border-radius: var(--sudut-tombol);
+  background: var(--rangka);
+  color: var(--redup);
+  font-size: var(--ukuran-keterangan);
+  text-decoration: none;
+}
+
+.kategori a[aria-current] {
+  background: var(--pilih);
+  color: var(--terang);
+  font-weight: 600;
 }
 
 .tidakAda {

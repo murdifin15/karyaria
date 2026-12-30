@@ -1,25 +1,34 @@
 import { useState } from "react";
-import { useLocation, useNavigationType, useSearchParams } from "react-router";
-import type { Game } from "../game.ts";
-import { DaftarSampul } from "../komponen/DaftarSampul.tsx";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router";
+import { NAMA_JENIS, type Jenis, type Karya } from "../karya.ts";
+import { DaftarKarya } from "../komponen/DaftarKarya.tsx";
 import { KatalogKosong } from "../komponen/KatalogKosong.tsx";
-import { useDaftarGame } from "../komponen/Kerangka.tsx";
+import { useDaftarKarya } from "../komponen/Kerangka.tsx";
 import { Pesan } from "../komponen/Pesan.tsx";
+import { SegeraHadir } from "../komponen/SegeraHadir.tsx";
 import { Tombol } from "../komponen/Tombol.tsx";
 import { useRiwayat } from "../penyimpanan.ts";
-import { kategoriTerisi, NAMA_KATEGORI, saringGames } from "../saring.ts";
+import { kategoriTerisi, NAMA_KATEGORI, saringKarya } from "../saring.ts";
 import gaya from "./Katalog.module.css";
 
-export function Katalog() {
-  const games = useDaftarGame();
+/** Di bawah jumlah ini semua karya terlihat sekaligus, jadi kolom pencarian hanya mengganggu. */
+const MINIMAL_UNTUK_CARI = 4;
+
+type Props = {
+  /** Dikosongkan untuk menampilkan semua jenis. */
+  jenis?: Jenis;
+};
+
+export function Katalog({ jenis }: Props) {
+  const daftar = useDaftarKarya();
 
   return (
     <>
-      <title>Lapakgame</title>
-      {games.jenis === "memuat" && <p role="status">Mengambil daftar game...</p>}
-      {(games.jenis === "gagal" || games.jenis === "tidak-ada") && (
+      <title>{jenis ? `${NAMA_JENIS[jenis]} | Karyaria` : "Karyaria"}</title>
+      {daftar.jenis === "memuat" && <p role="status">Mengambil daftar karya...</p>}
+      {(daftar.jenis === "gagal" || daftar.jenis === "tidak-ada") && (
         <Pesan
-          judul="Daftar game tidak bisa diambil"
+          judul="Daftar karya tidak bisa diambil"
           isi="Periksa koneksi, lalu muat ulang."
           tindakan={
             <Tombol jenis="utama" onClick={() => location.reload()}>
@@ -28,55 +37,75 @@ export function Katalog() {
           }
         />
       )}
-      {games.jenis === "siap" &&
-        (games.data.games.length > 0 ? <Isi games={games.data.games} /> : <KatalogKosong />)}
+      {daftar.jenis === "siap" && <Isi semua={daftar.data.karya} jenis={jenis} />}
     </>
   );
 }
 
-function Isi({ games }: { games: Game[] }) {
-  const { cari, setCari, kategori: kategoriDiUrl, hapusSaringan } = useSaringan();
+function Isi({ semua, jenis }: { semua: Karya[]; jenis?: Jenis }) {
+  const saringan = useSaringan();
   const { riwayat } = useRiwayat();
+  const diJenisIni = saringKarya(semua, { jenis });
+
+  if (semua.length === 0) return <KatalogKosong />;
+  if (jenis && diJenisIni.length === 0) {
+    return <SegeraHadir jenis={jenis} adaGame={semua.some((karya) => karya.jenis === "game")} />;
+  }
+
+  const bisaCari = semua.length >= MINIMAL_UNTUK_CARI;
+  const cari = bisaCari ? saringan.cari : "";
+  const pilihan = jenis === "game" ? kategoriTerisi(diJenisIni) : [];
   // Kategori yang salah ketik di URL dianggap tidak ada, bukan membuat katalog kosong.
-  const kategori = kategoriTerisi(games).find((nama) => nama === kategoriDiUrl) ?? null;
-  const cocok = saringGames(games, { cari, kategori });
-  const disaring = cari.trim() !== "" || kategori !== null;
+  const kategori = pilihan.find((nama) => nama === saringan.kategori) ?? null;
+  const cocok = saringKarya(diJenisIni, { cari, kategori });
 
   let status = "";
-  if (disaring) status = cocok.length > 0 ? `${cocok.length} game cocok` : "Tidak ada game yang cocok";
+  if (cari.trim() || kategori) status = cocok.length > 0 ? `${cocok.length} karya cocok` : "Tidak ada karya yang cocok";
 
   return (
     <>
       <div className={gaya.pembuka}>
-        <h1>{kategori ? NAMA_KATEGORI[kategori] : "Semua game"}</h1>
-        <search>
-          <input
-            className={gaya.cari}
-            type="search"
-            aria-label="Cari game"
-            placeholder="Cari game"
-            autoComplete="off"
-            enterKeyHint="search"
-            value={cari}
-            onChange={(event) => setCari(event.target.value)}
-          />
-        </search>
+        <div>
+          <h1>{jenis ? NAMA_JENIS[jenis] : "Semua karya"}</h1>
+          {!jenis && <p className={gaya.sambutan}>Kumpulan karya digital yang bisa langsung kamu coba.</p>}
+        </div>
+        {bisaCari && (
+          <search>
+            <input
+              className={gaya.cari}
+              type="search"
+              aria-label="Cari karya"
+              placeholder="Cari karya"
+              autoComplete="off"
+              enterKeyHint="search"
+              value={cari}
+              onChange={(event) => saringan.setCari(event.target.value)}
+            />
+          </search>
+        )}
       </div>
+      {pilihan.length >= 2 && (
+        <ul className={gaya.kategori} aria-label="Kategori game">
+          {[null, ...pilihan].map((nama) => (
+            <li key={nama ?? "semua"}>
+              <Link to={nama ? `/game?kategori=${nama}` : "/game"} aria-current={nama === kategori ? "true" : undefined}>
+                {nama ? NAMA_KATEGORI[nama] : "Semua game"}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="tak-terlihat" role="status">
         {status}
       </p>
 
       {cocok.length === 0 ? (
         <div className={gaya.tidakAda}>
-          <p>
-            Tidak ada game bernama "{cari.trim()}"
-            {kategori && ` di kategori ${NAMA_KATEGORI[kategori]}`}. Coba kata lain atau lihat semua
-            game.
-          </p>
-          <Tombol onClick={hapusSaringan}>Lihat semua game</Tombol>
+          <p>Tidak ada karya bernama "{cari.trim()}". Coba kata lain atau lihat semua karya.</p>
+          <Tombol onClick={saringan.hapus}>Lihat semua karya</Tombol>
         </div>
       ) : (
-        <DaftarSampul games={cocok} jumlahSemua={games.length} terakhirMain={riwayat[0]?.slug} />
+        <DaftarKarya karya={cocok} jumlahSemua={semua.length} terakhirMain={riwayat[0]?.slug} />
       )}
     </>
   );
@@ -113,8 +142,6 @@ function useSaringan() {
       setTeks(teks);
       tulisUrl(teks, kategori, true);
     },
-    hapusSaringan() {
-      tulisUrl("", null, false);
-    },
+    hapus: () => tulisUrl("", null, false),
   };
 }

@@ -1,18 +1,26 @@
-# StyleGuide: Lapakgame
+# StyleGuide: Karyaria
 
-Diganti total pada 27 Desember 2026. Arah lama (lapangan engklek hijau) tidak dipakai lagi.
+Disetujui 30 Desember 2026. Gaya "konsol gelap" yang kamu pilih tetap dipakai: warna, huruf, dan jaraknya tidak berubah. Yang baru adalah cara menampilkan tiga jenis karya.
 
-## 1. Konsep: konsol gelap
+## 1. Konsep: konsol gelap, tiga macam layar
 
-Lapakgame tampil seperti layar utama konsol game: menu di kiri, sampul tinggi berjajar di kanan. Platformnya sendiri hanya memakai abu-abu kebiruan dan putih. **Semua warna datang dari sampul game**, jadi tiap game baru membuat halaman lebih hidup tanpa mengubah platform.
+Karyaria tampil seperti layar utama konsol: menu di kiri, sampul berjajar di kanan. Platformnya hanya memakai abu-abu kebiruan dan putih. **Semua warna datang dari karyanya**, jadi tiap karya baru membuat halaman lebih hidup.
 
-**Satu hal yang harus diingat orang: cahaya layar.** Saat game dibuka, warna sampulnya menyala lembut selama memuat dan di sisi game yang tidak selebar layar, seperti cahaya TV di dinding kamar. Semua unsur lain dibuat tenang.
+**Satu hal yang harus diingat orang: cahaya layar.** Setiap karya digital hidup di sebuah layar, dan layar itu memancarkan warnanya sendiri ke sekitarnya. Dulu cahaya ini hanya ada di halaman main. Sekarang cahaya itu juga membedakan jenis karya di katalog:
+
+| Jenis | Bentuk di katalog |
+|---|---|
+| Game | Gambar memenuhi sampul, karena game dimainkan di sini |
+| Web | Layar lebar di tengah cahayanya sendiri |
+| App | Layar HP tegak di tengah cahayanya sendiri |
+
+Orang bisa mengenali jenisnya dari bentuk, sebelum membaca tulisannya.
 
 ### Prinsip
-1. **Sampul yang bicara.** Platform tidak punya warna aksen. Kalau ada warna, itu dari game.
+1. **Sampul yang bicara.** Platform tidak punya warna aksen. Kalau ada warna, itu dari karyanya.
 2. **Putih berarti bisa ditekan atau sedang dipilih.** Tombol utama, bingkai fokus, dan bingkai sorot memakai putih yang sama.
 3. **Beda terang, bukan garis.** Bagian dipisahkan oleh tingkat gelap-terang dan jarak, tanpa bayangan dan hampir tanpa garis.
-4. **Sampul tidak pernah memenuhi layar.** Ruang kosong lebih baik daripada satu sampul raksasa. Sampulnya sedikit lebih besar selama game masih kurang dari empat.
+4. **Sampul tidak pernah memenuhi layar.** Ruang kosong lebih baik daripada satu sampul raksasa. Sampulnya sedikit lebih besar selama karyanya masih kurang dari empat.
 
 ## 2. Warna
 
@@ -35,7 +43,7 @@ Lapakgame tampil seperti layar utama konsol game: menu di kiri, sampul tinggi be
 
 Menu aktif tidak hanya dibedakan lewat latar Pilih, tetapi juga lewat teks Terang dan huruf yang lebih tebal. Hanya ada satu tema, yaitu gelap.
 
-Gambar katalog kosong adalah satu-satunya gambar milik platform: nila `#2A1BD0`, ungu `#6A5CFF`, merah muda `#FF8FC4`, dan jingga `#FF6A3D`. Warna itu tidak dipakai di tempat lain.
+Gambar "Segera hadir" dan katalog kosong adalah satu-satunya gambar milik platform: nila `#2A1BD0`, ungu `#6A5CFF`, merah muda `#FF8FC4`, dan jingga `#FF6A3D`. Warna itu tidak dipakai di tempat lain.
 
 ## 3. Huruf
 
@@ -48,7 +56,7 @@ Gambar katalog kosong adalah satu-satunya gambar milik platform: nila `#2A1BD0`,
 | Judul di gambar katalog kosong | 600, jarak huruf -0,035em | 40px | 60px | 1,02 |
 | Nama situs | 600 | 18px | 18px | 1,3 |
 | Subjudul | 600 | 18px | 18px | 1,35 |
-| Judul game di katalog | 500 | 16px | 16px | 1,35 |
+| Judul karya di katalog | 500 | 16px | 16px | 1,35 |
 | Isi | 400 | 16px | 16px | 1,55 |
 | Keterangan | 400 | 14px | 14px | 1,45 |
 
@@ -68,54 +76,88 @@ Teks rata kiri. Panjang baris maksimal 65 karakter. Tidak ada label huruf besar 
 
 ```
 +--------------+--------------------------------------------+
-| Lapakgame    |  Semua game               [ Cari game    ] |
-|              |                                            |
-| [Semua game] |  +-------+ +-------+ +-------+ +-------+   |
-|  Riwayat main|  |       | |       | |       | |       |   |
-|              |  |sampul | |sampul | |sampul | |sampul |   |
-|  Kategori    |  |       | |       | |       | |       |   |
-|  Arkade      |  +-------+ +-------+ +-------+ +-------+   |
-|  Puzzle      |  Judul     Judul     Judul     Judul       |
-|              |  Arkade    Puzzle    Kuis      Arkade      |
+| Karyaria     |  Semua karya              [ Cari karya   ] |
+|              |  Kumpulan karya digital yang bisa          |
+| [Semua karya]|  langsung kamu coba.                       |
+|  Game        |                                            |
+|  Web         |  +-----------+ +-----------+ +-----------+ |
+|  App         |  |           | | +-------+ | |   +---+   | |
+|              |  |   game    | | |  web  | | |   |app|   | |
+|  Riwayat main|  |           | | +-------+ | |   +---+   | |
+|              |  +-----------+ +-----------+ +-----------+ |
+|              |  Pacuan Kuda   Judul         Judul         |
+|              |  Game arkade   Web           App           |
 +--------------+--------------------------------------------+
 ```
 
-Ukuran sampul mengikuti jumlah seluruh game, bukan jumlah hasil pencarian, supaya tata letak tidak berubah saat mengetik.
+Semua kotak sampul sama besar. Yang berbeda hanya isinya. Ukurannya mengikuti jumlah seluruh karya, bukan jumlah hasil pencarian, supaya tata letak tidak berubah saat mengetik.
 
-| Jumlah game | Lebar 600px ke atas | Di bawah 600px |
+| Jumlah karya | Lebar 600px ke atas | Di bawah 600px |
 |---|---|---|
-| 0 | Satu gambar besar: "Game pertama sedang dibuat" | Sama |
+| 0 | Satu gambar besar: "Karya pertama sedang dibuat" | Sama |
 | 1 | Tiga lajur, maksimal 360px, sampul 4:3 | Satu sampul selebar layar, 16:9 |
-| 2 atau 3 | Sama, jadi ukuran sampul tidak berubah saat game bertambah | Dua lajur, 3:4 |
-| 4 atau lebih | Sebanyak yang muat, minimal 200px, sampul 3:4 | Dua lajur, 3:4 |
+| 2 atau 3 | Sama, jadi ukuran sampul tidak berubah saat karya bertambah | Dua lajur, 1:1 |
+| 4 atau lebih | Sebanyak yang muat, minimal 240px, sampul 4:3 | Dua lajur, 1:1 |
 
 ### Katalog, mobile
 
 ```
-Lapakgame   Semua game  Riwayat main
-(Arkade) (Puzzle) (Kuis)
-Semua game
-[ Cari game               ]
-+----------+ +----------+
-|  sampul  | |  sampul  |
-+----------+ +----------+
-Judul        Judul
+Karyaria             Riwayat main
+(Semua) (Game) (Web) (App)
+Semua karya
+Kumpulan karya digital yang bisa langsung kamu coba.
++------------------------+
+|         sampul         |
++------------------------+
+Pacuan Kuda
+Game arkade
 ```
 
-Kategori hanya muncul di halaman katalog pada mobile, supaya game mendapat ruang di halaman main.
+Di mobile, pilihan jenis ada di semua halaman kecuali halaman main, supaya game mendapat ruang.
+
+### Segera hadir
+
+```
++--------------------------------------------+
+|  App segera hadir               +------+   |
+|  Sambil menunggu, coba          |gambar|   |
+|  gamenya dulu.                  |planet|   |
+|  [Lihat game]                   |di HP |   |
++--------------------------------------------+
+```
+
+Gambar planet dari katalog kosong dipakai lagi, kali ini di dalam bentuk layarnya: layar lebar untuk Web, layar HP untuk App. Tinggi panelnya maksimal 360px. Di mobile, gambar berada di bawah teks.
+
+### Halaman info web dan app
+
+```
++--------------+--------------------------------------------+
+|              |  +--------------------------------------+  |
+|              |  | cahaya   +----------------+   cahaya |  |
+|              |  |          |      layar     |          |  |
+|              |  |          +----------------+          |  |
+|              |  +--------------------------------------+  |
+|              |  Judul                        [Buka web]   |
+|              |                                            |
+|              |  Penjelasan             Versi, ukuran,     |
+|              |                         cara memasang      |
++--------------+--------------------------------------------+
+```
+
+Susunannya sengaja sama dengan halaman main, supaya pengunjung hanya perlu belajar satu tata letak. Panel gambarnya maksimal setengah tinggi layar.
 
 ### Halaman main
 
 ```
 +--------------+--------------------------------------------+
-| Lapakgame    |  +--------------------------------------+  |
+| Karyaria     |  +--------------------------------------+  |
 |              |  |                                      |  |
-|  Semua game  |  |                 game                 |  |
-|  Riwayat main|  +--------------------------------------+  |
-|              |  Judul game     [Layar penuh] [Kembali...] |
-|              |                                            |
+|  Semua karya |  |                 game                 |  |
+|  Game        |  +--------------------------------------+  |
+|  Web         |  Judul game     [Layar penuh] [Kembali...] |
+|  App         |                                            |
 |              |  Deskripsi       Skor terbaik   Cara main  |
-|              |                  42 poin        Panah      |
+|  Riwayat main|                  42 poin        Panah      |
 +--------------+--------------------------------------------+
 ```
 
@@ -139,11 +181,11 @@ Satu panel Rangka berisi daftar baris: sampul kecil, judul, skor terbaik, skor t
 
 ## 6. Komponen
 
-**Menu.** Semua game, Riwayat main, lalu kategori yang benar-benar punya game. Kategori baru muncul bila ada minimal dua.
+**Menu.** Semua karya, Game, Web, App, lalu Riwayat main dengan jarak sedikit lebih jauh. Ketiga jenis selalu ada. Kategori game bukan bagian menu lagi, melainkan pilihan di atas daftar pada halaman Game.
 
-**Sampul game.** Sampul dan judulnya satu tautan. Judul paling banyak dua baris. Saat disorot atau difokus, sampul mendapat bingkai Terang 3px yang berjarak 3px, seperti pilihan di konsol. Gambar tidak membesar. Game terakhir diberi keterangan "Terakhir dimainkan".
+**Sampul karya.** Pada web dan app, layarnya bersudut 6px dan 10px, setinggi 72% dan 84% kotaknya, di atas sampul yang sama yang dikaburkan. Tidak ada gambar tombol jendela atau bingkai HP; bentuknya sudah cukup menjelaskan. Sampul dan judulnya satu tautan. Judul paling banyak dua baris. Saat disorot atau difokus, sampul mendapat bingkai Terang 3px yang berjarak 3px, seperti pilihan di konsol. Gambar tidak membesar. Game terakhir diberi keterangan "Terakhir dimainkan".
 
-**Cahaya layar.** Sampul game yang diperbesar dan dikaburkan, dipasang di belakang game. Kecerahannya 45%, supaya teks Terang tetap terbaca di atas sampul putih sekalipun. Hanya hiasan, jadi disembunyikan dari pembaca layar.
+**Cahaya layar.** Sampul yang diperbesar dan dikaburkan, dipasang di belakang layar karyanya. Kecerahannya 45% di halaman main, supaya teks Terang tetap terbaca di atas sampul putih sekalipun, dan 50% pada sampul web dan app, yang tidak ditimpa teks. Kaburnya mengikuti lebar kotak, jadi yang tersisa hanya warna. Hanya hiasan, jadi disembunyikan dari pembaca layar.
 
 **Tombol utama.** Latar Terang, teks Malam 600. Maksimal satu per layar.
 
@@ -161,28 +203,40 @@ Satu panel Rangka berisi daftar baris: sampul kecil, judul, skor terbaik, skor t
 
 Hanya jawaban atas tindakan: warna dan bingkai berubah dalam 120ms. Tidak ada animasi saat halaman dimuat atau digulir. Bila perangkat meminta gerak dikurangi, perubahannya langsung.
 
-## 8. Sampul game
+## 8. Sampul
+
+**Web:** tangkapan layar 1600 x 1000px. **App:** tangkapan layar 1080 x 2160px. Keduanya WebP, maksimal 150 KB, berisi tampilan asli tanpa hiasan tambahan.
+
+**Game:**
 
 - 1200 x 1200px, format WebP, maksimal 150 KB.
-- Objek utama berada di area tengah 55%, karena sampul dipotong tinggi (3:4) maupun lebar (16:9).
+- Objek utama berada di area tengah 55%, karena sampul dipotong persegi (1:1) maupun lebar (16:9).
 - Penuhi seluruh gambar dengan warna. Warna itulah yang menjadi cahaya layar.
 - Jangan menaruh judul di dalam gambar. Judul sudah ada di bawah sampul.
 - Hindari latar abu-abu gelap yang menyatu dengan Malam.
 
 ## 9. Bahasa
 
-Santai, singkat, langsung. Pakai "kamu". Huruf besar hanya di awal kalimat dan nama game. Satu tindakan memakai satu nama di semua tempat.
+Santai, singkat, langsung. Pakai "kamu". Huruf besar hanya di awal kalimat dan nama karya. Satu tindakan memakai satu nama di semua tempat.
 
 | Situasi | Teks |
 |---|---|
-| Judul katalog | Semua game, atau nama kategorinya |
-| Katalog kosong | Game pertama sedang dibuat. Begitu selesai, langsung bisa dimainkan di sini. |
-| Pencarian kosong | Tidak ada game bernama "xyz". Coba kata lain atau lihat semua game. |
+| Judul katalog | Semua karya, Game, Web, atau App |
+| Kalimat pembuka di beranda | Kumpulan karya digital yang bisa langsung kamu coba. |
+| Keterangan di bawah judul karya | Game arkade / Web / App |
+| Katalog kosong | Karya pertama sedang dibuat. Begitu selesai, langsung bisa dicoba di sini. |
+| Jenis yang belum ada isinya | App segera hadir. Sambil menunggu, coba gamenya dulu. |
+| Tombolnya | Lihat game |
+| Pencarian kosong | Tidak ada karya bernama "xyz". Coba kata lain atau lihat semua karya. |
+| Tombol di halaman info | Buka web / Unduh APK |
+| App dibuka di komputer | App ini untuk HP Android. Buka halaman ini di HP untuk memasangnya. |
+| Cara memasang APK | Buka file yang sudah diunduh. Bila Android bertanya, izinkan pemasangan dari browser ini. |
+| Karya tidak dikenal | Karya tidak ditemukan. Mungkin alamatnya salah ketik. |
 | Riwayat kosong | Belum ada riwayat. Mainkan satu game dan skornya muncul di sini. |
 | Belum ada skor | Belum ada skor. Selesaikan satu ronde untuk mencatatnya. |
 | Game gagal dimuat | Game ini belum bisa dibuka. Periksa koneksi, lalu muat ulang. |
 | Tombolnya | Muat ulang |
-| Katalog gagal dimuat | Daftar game tidak bisa diambil. Periksa koneksi, lalu muat ulang. |
+| Katalog gagal dimuat | Daftar karya tidak bisa diambil. Periksa koneksi, lalu muat ulang. |
 | Alamat salah | Game tidak ditemukan. Mungkin alamatnya salah ketik. |
 | Butuh keyboard | Game ini butuh keyboard. Buka di laptop untuk memainkannya. |
 | Konfirmasi hapus | Hapus semua riwayat dan skor di perangkat ini? Tidak bisa dibatalkan. |
@@ -195,5 +249,6 @@ Santai, singkat, langsung. Pakai "kamu". Huruf besar hanya di awal kalimat dan n
 
 - **Hitam pekat dengan neon.** Sudah dipakai banyak situs game. Diganti abu-abu kebiruan tanpa aksen.
 - **Warna gradasi sebagai hiasan.** Warna hanya boleh datang dari sampul.
+- **Bingkai laptop dan HP tiruan.** Hampir semua situs etalase memakainya. Bentuk layar dan cahayanya sudah cukup.
 - **Kotak kosong sebagai pengisi.** Itulah yang membuat tampilan lama terasa sepi.
 - **Font piksel atau komik.** Mengunci kesan ke satu jenis game, padahal katalognya akan beragam.

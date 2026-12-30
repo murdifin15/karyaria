@@ -1,0 +1,48 @@
+/* Ukuran layar di dalamnya dihitung dari kotak ini (cqw dan cqh), jadi bentuknya
+   tetap benar di kotak lebar, persegi, maupun panel halaman info. */
+.kotak {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--rangka);
+  container-type: size;
+}
+
+.game {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.web,
+.app {
+  object-fit: cover;
+  object-position: top;
+}
+
+.web {
+  width: min(86cqw, 72cqh * 1.6);
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+}
+
+.app {
+  height: 84cqh;
+  aspect-ratio: 1 / 2;
+  border-radius: 10px;
+}
+
+/* Dilebihkan supaya tepi kaburnya jatuh di luar kotak. Kaburnya mengikuti lebar kotak, supaya
+   di panel besar pun yang tersisa hanya warna, bukan bentuk. */
+.cahaya {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  width: 140%;
+  max-width: none;
+  height: 140%;
+  object-fit: cover;
+  filter: blur(10cqw) saturate(1.8) brightness(0.5);
+}

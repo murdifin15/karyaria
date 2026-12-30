@@ -8,10 +8,12 @@ export default defineConfig({
   server: {
     port: 5400,
     strictPort: true,
-    // Browser hanya mengenal port 5400. Vite meneruskan dua alamat ini ke backend.
+    // Browser hanya mengenal port 5400. Vite meneruskan alamat ini ke backend.
     proxy: {
       "/api": BACKEND,
       "/games": BACKEND,
+      // Hanya file bertitik. /karya/nama adalah halaman info, bukan gambar.
+      "^/karya/.*\\.": BACKEND,
     },
   },
 });

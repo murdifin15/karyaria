@@ -1,36 +1,46 @@
-# PRD: Lapakgame
+# PRD: Karyaria
 
-Status: disetujui 26 Desember 2026, MVP selesai 27 Desember 2026. Terakhir diperbarui 27 Desember 2026.
+Status: disetujui dan dibangun 30 Desember 2026. Sebelumnya bernama Lapakgame (MVP selesai 27 Desember 2026).
 
 ## 1. Ringkasan
 
-Lapakgame adalah website yang menampung game web buatan sendiri. Pengunjung membuka web, memilih game, lalu langsung main di browser tanpa instal dan tanpa daftar.
+Karyaria adalah etalase karya digital buatan sendiri: game, web, dan app. Pengunjung memilih karya, lalu langsung memakainya. Game dimainkan di situs ini, web dibuka di tab baru, dan app diunduh ke HP.
 
-Yang dibangun sekarang adalah **platformnya**. Game sungguhan menyusul satu per satu. Karena itu keberhasilan versi pertama diukur dari satu hal: seberapa mudah game baru dipasang tanpa mengubah kode platform.
+Platform Lapakgame yang sudah jadi diperluas, bukan dibuat ulang. Versi pertama Karyaria berisi satu karya, yaitu Pacuan Kuda. Web dan App tampil sebagai "Segera hadir".
 
 ## 2. Tujuan
 
-1. Pemain bisa mulai main maksimal 2 klik dari beranda.
-2. Game baru muncul di katalog hanya dengan menambah satu folder. Tidak ada kode platform yang diubah.
-3. Game yang rusak tidak ikut merusak website.
-4. Proyek ini menjadi bahan belajar frontend dan backend, dengan struktur yang siap dirilis nanti.
+1. Pengunjung bisa mulai main maksimal 2 klik dari beranda.
+2. Karya baru muncul hanya dengan menambah satu folder. Tidak ada kode platform yang diubah.
+3. Karya yang rusak tidak ikut merusak website.
+4. Setiap karya yang tampil bisa langsung dicoba. Proyek yang baru berupa kode tidak dipasang.
+5. Proyek ini menjadi bahan belajar frontend dan backend.
 
 ## 3. Pengguna
 
 | Pengguna | Kebutuhan |
 |---|---|
-| Pemain (umum, HP dan laptop) | Cepat menemukan game, langsung main, melihat skor terbaiknya |
-| Pembuat game (kamu) | Memasang game baru dengan langkah yang jelas dan sama setiap kali |
+| Orang umum (HP dan laptop) | Cepat menemukan karya, tahu itu apa, langsung mencobanya |
+| Pembuat karya (kamu) | Memasang karya baru dengan langkah yang jelas dan sama setiap kali |
 
-Asumsi yang dipakai: pemain umum semua umur, tampilan berbahasa Indonesia, HP dan laptop sama penting.
+Bahasanya sehari-hari, tanpa istilah teknis. Perekrut dan klien dilayani situs portofolio, bukan Karyaria.
 
-## 4. Lingkup MVP
+## 4. Lingkup
 
-### 4.1 Katalog (`/`)
-- Menampilkan semua game yang terpasang: gambar sampul, judul, kategori.
-- Pencarian berdasarkan judul.
-- Filter kategori. Hanya kategori yang punya game yang muncul; filter disembunyikan bila kategorinya kurang dari dua.
-- Kata kunci dan kategori tersimpan di alamat URL (contoh `/?kategori=puzzle&cari=petak`), sehingga tombol kembali di browser bekerja wajar.
+### 4.1 Katalog (`/`, `/game`, `/web`, `/app`)
+- `/` menampilkan semua karya, terbaru lebih dulu. `/game`, `/web`, dan `/app` menampilkan satu jenis saja.
+- Ketiga jenis selalu ada di menu. Jenis yang belum punya isi menampilkan "Segera hadir" dan tombol ke game.
+- Yang terjadi saat karya diklik:
+
+| Jenis | Saat diklik |
+|---|---|
+| Game | Langsung ke halaman main |
+| Web | Ke halaman info, lalu tombol "Buka web" di tab baru |
+| App | Ke halaman info, lalu tombol "Unduh APK" |
+
+- Pencarian berdasarkan judul muncul bila ada minimal empat karya.
+- Di `/game`, kategori game muncul bila ada minimal dua kategori yang terisi.
+- Kata kunci dan kategori tersimpan di alamat URL, sehingga tombol kembali di browser bekerja wajar.
 - Menandai game yang terakhir dimainkan.
 
 ### 4.2 Halaman main (`/main/:slug`)
@@ -49,12 +59,21 @@ Asumsi yang dipakai: pemain umum semua umur, tampilan berbahasa Indonesia, HP da
 - Game yang dicopot dari katalog tidak ditampilkan, tetapi skornya tetap disimpan bila gamenya dipasang lagi.
 - Data disimpan di browser (`localStorage`). Bila browser memblokirnya, skor tetap berjalan sampai halaman ditutup. Halaman menjelaskan bahwa data hanya ada di perangkat ini.
 
-### 4.4 Game contoh: Injak Petak
+### 4.4 Halaman info (`/karya/:slug`), untuk web dan app
+- Judul, jenis, satu kalimat deskripsi, sampul, lalu penjelasan singkat. Boleh ada sampai empat gambar tambahan.
+- Satu tombol utama: "Buka web" atau "Unduh APK".
+- App juga menampilkan versi, ukuran file, versi Android minimal, dan cara memasang APK.
+- Di komputer, halaman app menjelaskan bahwa app ini untuk HP Android.
+- Alamat yang tidak dikenal menampilkan "Karya tidak ditemukan". Slug milik game diarahkan ke halaman mainnya.
+
+### 4.5 Game contoh: Injak Petak
 **Sudah dihapus pada 27 Desember 2026** setelah MVP selesai, karena tugasnya hanya menguji platform. Contoh game sekarang ada di panduan README.
 
 Game sangat sederhana untuk menguji sambungan. Sembilan petak, satu menyala, pemain menginjaknya secepat mungkin selama 30 detik. Bisa dimainkan dengan sentuhan, mouse, dan tombol angka 1-9.
 
-## 5. Di luar MVP
+## 5. Di luar lingkup sekarang
+
+**Dikerjakan nanti:** domain sendiri, karya web pertama, app pertama.
 
 **Tahap 2:** login, leaderboard online, favorit, panel admin.
 
@@ -106,6 +125,8 @@ Dikirim dengan `postMessage`. Semua pesan memakai bentuk `{ sumber: "lapakgame",
 | Platform ke game | `mulai` | `{ skorTerbaik }` (angka atau `null`) | Balasan untuk `siap` |
 | Game ke platform | `selesai` | `{ skor }` | Satu ronde berakhir |
 
+Nilai `sumber` tetap `"lapakgame"` walau nama situsnya berganti. Menggantinya memutus semua game yang sudah jadi.
+
 ### 6.4 Keamanan iframe dan fokus
 - Iframe memakai `sandbox="allow-scripts"` tanpa `allow-same-origin`. Game tidak bisa menyentuh halaman platform atau datanya.
 - Akibatnya, game **tidak bisa memakai `localStorage` atau cookie**. Penyimpanan skor selalu lewat platform.
@@ -114,7 +135,42 @@ Dikirim dengan `postMessage`. Semua pesan memakai bentuk `{ sumber: "lapakgame",
 - Browser melarang game mengambil fokus sendiri sebelum disentuh pemain. Platform memfokuskan iframe setelah `siap`, jadi game cukup mendengarkan `keydown` di `document`, termasuk Enter untuk mulai.
 - Panel browser di dalam aplikasi Claude tidak memuat CSS dan JavaScript game yang dikunci di iframe. Coba game di browser biasa.
 
+### 6.5 Karya web dan app
+Game tetap di `backend/games/`. Web dan app punya folder sendiri:
+
+```
+backend/karya/<slug>/
+  karya.json     info karya
+  sampul.webp    tangkapan layar: web 1600 x 1000, app 1080 x 2160
+  ...            gambar tambahan
+```
+
+Contoh app:
+```json
+{
+  "jenis": "app",
+  "judul": "Nama App",
+  "deskripsi": "Satu kalimat tentang gunanya.",
+  "penjelasan": "Beberapa kalimat untuk halaman info.",
+  "sampul": "sampul.webp",
+  "gambar": ["layar-1.webp"],
+  "unduhan": {
+    "alamat": "https://github.com/.../releases/download/v1.0/nama-app.apk",
+    "versi": "1.0",
+    "ukuran": "18 MB",
+    "androidMinimal": "8.0"
+  },
+  "tanggalRilis": "2027-01-15"
+}
+```
+- Untuk web, isi `"jenis": "web"`, dan ganti `unduhan` dengan `"tautan": "https://..."`.
+- Semua alamat harus `https://`. Semua isian wajib ada, dan `gambar` boleh `[]`.
+- APK disimpan di GitHub Releases, karena Cloudflare membatasi satu file maksimal 25 MB.
+- Slug tidak boleh sama dengan slug game. Bila sama, karya itu dilewati dan alasannya muncul di terminal.
+
 ## 7. Rekomendasi Stack
+
+**Untuk Karyaria, stack tidak berubah.** Yang ditambah hanya halaman dan satu jenis data, dan semuanya bisa dibuat dengan yang sudah ada. Mengganti stack berarti membuat ulang bagian game yang sudah berjalan.
 
 | Bagian | Pilihan | Alasan |
 |---|---|---|
@@ -143,21 +199,38 @@ lapakgame/
   backend/
     src/       server Express dan pembaca katalog
     games/     satu folder per game
+    karya/     satu folder per web atau app
   frontend/
     src/       halaman, komponen, penyimpanan lokal, penghubung game
 ```
 
 | Alamat backend | Hasil |
 |---|---|
-| `GET /api/games` | `{ "games": [...] }`, semua game yang valid, terbaru lebih dulu |
-| `GET /api/games/:slug` | Info satu game, atau 404 |
-| `GET /games/:slug/*` | File game |
+| `GET /api/karya` | `{ "karya": [...] }`, semua game, web, dan app yang valid, terbaru lebih dulu |
+| `GET /api/karya/:slug` | Info satu karya, atau 404 |
+| `GET /games/:slug/*` | File game, tidak berubah |
+| `GET /karya/:slug/*` | Gambar milik web dan app |
 
-- Backend membaca dan memeriksa semua `game.json` saat dinyalakan. Game yang infonya salah dilewati, dan terminal menampilkan nama folder serta kesalahannya. Game lain tetap tampil.
-- Saat pengembangan, Vite meneruskan `/api` dan `/games` ke backend.
+`/api/karya` menggantikan `/api/games`. Setiap karya punya isian `jenis`. Untuk game, `jenis` diisi backend, jadi `game.json` tidak perlu diubah.
+
+- Backend membaca dan memeriksa semua `game.json` dan `karya.json` saat dinyalakan. Karya yang infonya salah dilewati, dan terminal menampilkan nama folder serta kesalahannya. Karya lain tetap tampil.
+- Saat pengembangan, Vite meneruskan `/api`, `/games`, dan gambar di `/karya` ke backend.
 - Dengan `npm start`, Express juga menyajikan hasil build frontend, sehingga cukup satu server.
-- **Hosting: Cloudflare Workers.** Dipilih karena selalu menyala, file dikirim gratis tanpa batas permintaan, dan boleh untuk situs komersial. Di sana `worker.ts` menggantikan Express dengan jawaban yang sama, dan daftar game dimasukkan saat build karena Worker tidak bisa membaca folder. Setiap perubahan alamat `/api` harus dibuat di `app.ts` dan `worker.ts`.
+- **Hosting: Cloudflare Workers.** Dipilih karena selalu menyala, file dikirim gratis tanpa batas permintaan, dan boleh untuk situs komersial. Di sana `worker.ts` menggantikan Express dengan jawaban yang sama, dan daftar karya dimasukkan saat build karena Worker tidak bisa membaca folder. Setiap perubahan alamat `/api` harus dibuat di `app.ts` dan `worker.ts`.
 - SQLite di tahap 2 diganti Cloudflare D1, yang juga berbasis SQLite.
+
+### Yang ikut berganti nama dan yang tidak
+
+| Bagian | Menjadi Karyaria? | Alasan |
+|---|---|---|
+| Nama di situs, judul tab, README, dokumen | Ya | Itulah yang dilihat orang |
+| Alamat `lapakgame.murdifin15.workers.dev` dan nama Worker | Tidak | Tautan yang sudah dibagikan akan putus. Dibahas lagi saat domain dibeli. |
+| Repositori GitHub dan folder proyek | Tidak | Menunggu keputusanmu |
+| `sumber: "lapakgame"` pada pesan game | Tidak | Pacuan Kuda berhenti tersambung |
+| `lapakgame:riwayat` di browser pemain | Tidak | Skor pemain akan hilang |
+| Alamat `/main/:slug` dan `/riwayat` | Tidak | Tautan lama tetap bekerja |
+
+Di dalam Pacuan Kuda ada satu kalimat yang menyebut "menu Lapakgame". Itu diubah di sesi Pacuan Kuda.
 
 ## 9. Syarat kualitas
 
@@ -167,19 +240,24 @@ lapakgame/
 - Skor Lighthouse beranda (mode mobile, hasil build) minimal 90 untuk Performance dan Accessibility.
 - Berjalan di Chrome, Edge, Firefox, dan Safari versi terbaru. Safari belum bisa diuji di Windows, jadi perlu perangkat Apple sebelum rilis.
 
-## 10. MVP dianggap selesai bila
+## 10. Karyaria dianggap selesai bila
 
-1. Injak Petak bisa ditemukan, dimainkan sampai selesai, dan skornya muncul di halaman main serta riwayat setelah browser ditutup dan dibuka lagi.
-2. Folder game kedua yang valid muncul di katalog setelah backend dinyalakan ulang, tanpa mengubah kode.
-3. Folder game dengan `game.json` rusak tidak membuat web berhenti bekerja.
-4. Game yang tidak pernah mengirim `siap` menampilkan pesan kesalahan, bukan layar kosong.
-5. Syarat kualitas di bagian 9 terpenuhi, kecuali uji Safari yang dicatat terpisah.
+1. Nama Lapakgame tidak lagi terlihat di situs, dan alamat lama tetap membuka halaman yang benar.
+2. Pacuan Kuda bisa dimainkan sampai selesai, dan skor yang tersimpan sebelum perubahan tetap ada.
+3. Satu folder web dan satu folder app untuk uji muncul di katalog dan halaman info tanpa mengubah kode, lalu dihapus lagi.
+4. `karya.json` yang rusak tidak membuat web berhenti bekerja.
+5. `/web` dan `/app` menampilkan "Segera hadir" selama belum ada isinya.
+6. Jawaban `/api` sama di Express dan di Cloudflare.
+7. Syarat kualitas di bagian 9 terpenuhi, kecuali uji Safari yang dicatat terpisah.
 
 ## 11. Risiko
 
 | Risiko | Penanganan |
 |---|---|
-| Katalog terlihat kosong saat gamenya baru satu | Ukuran sampul mengikuti jumlah game, dan katalog kosong punya gambar sendiri (lihat StyleGuide) |
+| Etalase terlihat kosong karena karyanya baru satu | "Segera hadir" punya gambar sendiri. Penyelesaian sebenarnya adalah menambah karya; Bima-Nesia sudah online dan bisa dipasang kapan saja. |
+| Situs tidak bisa dibuka lewat kuota di HP kamu, padahal lewat Wi-Fi bisa. Dugaan terkuat: jaringan itu menahan nama `workers.dev`. | Kemungkinan selesai dengan domain sendiri. Belum dibuktikan. |
+| Tautan web atau APK mati | Alamatnya diperiksa saat karya dipasang |
+| Android memperingatkan pengunjung saat memasang APK | Dijelaskan di halaman info |
 | Aturan sambungan berubah setelah banyak game dibuat | Setiap pesan membawa nomor `versi` |
 | Skor bisa dipalsukan dari browser | Tidak masalah untuk skor pribadi. Wajib dibahas sebelum leaderboard online dibuat. |
 | Riwayat hilang saat data browser dihapus | Dijelaskan di halaman riwayat; akun di tahap 2 menyelesaikannya |

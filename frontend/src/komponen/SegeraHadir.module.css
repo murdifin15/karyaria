@@ -1,0 +1,58 @@
+/* Layarnya sengaja terpotong tepi bawah panel, seperti sedang naik ke tampilan. */
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: var(--jarak-6);
+  overflow: hidden;
+}
+
+.teks {
+  display: grid;
+  justify-items: start;
+  gap: var(--jarak-4);
+  width: 100%;
+  padding: var(--jarak-5) var(--jarak-5) 0;
+}
+
+.hp,
+.layar {
+  display: block;
+  height: auto;
+}
+
+.hp {
+  width: 160px;
+  margin-block-end: -60px;
+  border-radius: 20px;
+}
+
+.layar {
+  width: calc(100% - 2 * var(--jarak-5));
+  max-width: 400px;
+  margin-block-end: -32px;
+  border-radius: 12px;
+}
+
+@media (min-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    height: 360px;
+    padding: var(--jarak-7) var(--jarak-7) 0;
+  }
+
+  .teks {
+    padding: 0;
+  }
+
+  .hp {
+    width: 200px;
+    margin: 0 var(--jarak-7) 0 0;
+  }
+
+  .layar {
+    width: 560px;
+    max-width: 40vw;
+    margin: 0;
+  }
+}

@@ -1,0 +1,111 @@
+.halaman {
+  display: grid;
+  gap: var(--jarak-5);
+}
+
+.halaman > * {
+  min-width: 0;
+}
+
+.panggung {
+  height: clamp(220px, 50dvh, 480px);
+  border-radius: var(--sudut-panel);
+}
+
+/* Di HP, layar web sudah selebar panel sebelum setinggi ini. */
+.panggung.web {
+  height: min(75vw, clamp(220px, 50dvh, 480px));
+}
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3) var(--jarak-5);
+}
+
+.kepala h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rincian {
+  display: grid;
+  gap: var(--jarak-6);
+  color: var(--redup);
+}
+
+.cerita {
+  display: grid;
+  align-content: start;
+  gap: var(--jarak-3);
+}
+
+.deskripsi {
+  color: var(--terang);
+  font-weight: 500;
+}
+
+.pemasangan h2 {
+  margin-block: var(--jarak-5) var(--jarak-1);
+  color: var(--terang);
+  font-size: 1rem;
+}
+
+.pemasangan dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jarak-3) var(--jarak-6);
+  margin: 0;
+}
+
+.pemasangan dt {
+  font-size: var(--ukuran-keterangan);
+}
+
+.pemasangan dd {
+  margin: 0;
+  color: var(--terang);
+}
+
+/* Disembunyikan di HP, karena di sana APK bisa langsung dipasang. */
+.diKomputer {
+  margin-block-end: var(--jarak-5);
+  color: var(--terang);
+}
+
+@media (pointer: coarse) {
+  .diKomputer {
+    display: none;
+  }
+}
+
+.gambar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jarak-3);
+  padding: 0;
+  list-style: none;
+}
+
+.gambar.app li {
+  width: min(180px, 50% - var(--jarak-3) / 2);
+}
+
+.gambar.web li {
+  width: min(480px, 100%);
+}
+
+.gambar img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--sudut-tombol);
+}
+
+@media (min-width: 900px) {
+  .rincian {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--jarak-7);
+  }
+}

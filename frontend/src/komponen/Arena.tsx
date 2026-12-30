@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import type { Game } from "../game.ts";
+import type { Game } from "../karya.ts";
 import { hitungRasio, langsungPenuh, tampilMendatar, useLayarPenuh } from "../layar-penuh.ts";
 import gaya from "./Arena.module.css";
 import { BingkaiGame } from "./BingkaiGame.tsx";
@@ -115,7 +115,7 @@ export function Arena({ game, skorTerbaik, onSiap, onSelesai }: Props) {
         <h1>{game.judul}</h1>
         <div className={gaya.aksi}>
           <Tombol onClick={masuk}>Layar penuh</Tombol>
-          <TautanTombol to="/">Kembali ke katalog</TautanTombol>
+          <TautanTombol to="/">Lihat semua karya</TautanTombol>
         </div>
       </div>
     </div>

@@ -1,24 +1,18 @@
-import { Link, Outlet, ScrollRestoration, useLocation, useOutletContext, useSearchParams } from "react-router";
+import { Link, Outlet, ScrollRestoration, useLocation, useOutletContext } from "react-router";
 import { useData, type Keadaan } from "../ambil-data.ts";
-import type { Game } from "../game.ts";
-import { kategoriTerisi, NAMA_KATEGORI } from "../saring.ts";
+import { NAMA_JENIS, SEMUA_JENIS, type Karya } from "../karya.ts";
 import gaya from "./Kerangka.module.css";
 
-type DaftarGame = Keadaan<{ games: Game[] }>;
+type DaftarKarya = Keadaan<{ karya: Karya[] }>;
 
-/** Daftar game diambil sekali oleh kerangka, lalu dipakai bersama oleh menu dan halaman. */
-export const useDaftarGame = () => useOutletContext<DaftarGame>();
+/** Daftar karya diambil sekali oleh kerangka, lalu dipakai bersama oleh semua halaman. */
+export const useDaftarKarya = () => useOutletContext<DaftarKarya>();
 
 /** Bagian yang sama di semua halaman. Isi tiap halaman muncul di <Outlet />. */
 export function Kerangka() {
-  const games = useData<{ games: Game[] }>("/api/games");
+  const daftar = useData<{ karya: Karya[] }>("/api/karya");
   const { pathname } = useLocation();
-  const [parameter] = useSearchParams();
-
-  const pilihan = kategoriTerisi(games.jenis === "siap" ? games.data.games : []);
-  const diKatalog = pathname === "/";
-  const aktif = diKatalog ? pilihan.find((nama) => nama === parameter.get("kategori")) : undefined;
-  const tandai = (cocok: boolean) => (cocok ? "page" : undefined);
+  const tandai = (alamat: string) => (pathname === alamat ? "page" : undefined);
 
   return (
     <div className={gaya.kerangka}>
@@ -27,41 +21,35 @@ export function Kerangka() {
       </a>
       <header className={gaya.samping}>
         <Link className={gaya.merek} to="/">
-          Lapakgame
+          Karyaria
         </Link>
         <nav className={gaya.navigasi} aria-label="Utama">
-          <ul className={gaya.utama}>
+          {/* Di HP, pilihan jenis disembunyikan saat bermain supaya game mendapat ruang. */}
+          <ul className={`${gaya.jenis} ${pathname.startsWith("/main/") ? gaya.hanyaLebar : ""}`}>
             <li>
-              <Link to="/" aria-current={tandai(diKatalog && !aktif)}>
-                Semua game
+              <Link to="/" aria-current={tandai("/")}>
+                Semua<span className={gaya.hanyaLebar}>&nbsp;karya</span>
               </Link>
             </li>
+            {SEMUA_JENIS.map((jenis) => (
+              <li key={jenis}>
+                <Link to={`/${jenis}`} aria-current={tandai(`/${jenis}`)}>
+                  {NAMA_JENIS[jenis]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className={gaya.lain}>
             <li>
-              <Link to="/riwayat" aria-current={tandai(pathname === "/riwayat")}>
+              <Link to="/riwayat" aria-current={tandai("/riwayat")}>
                 Riwayat main
               </Link>
             </li>
           </ul>
-          {pilihan.length >= 2 && (
-            <div className={diKatalog ? undefined : gaya.hanyaLebar}>
-              <p id="judul-kategori" className={gaya.judulKategori}>
-                Kategori
-              </p>
-              <ul className={gaya.kategori} aria-labelledby="judul-kategori">
-                {pilihan.map((nama) => (
-                  <li key={nama}>
-                    <Link to={`/?kategori=${nama}`} aria-current={tandai(nama === aktif)}>
-                      {NAMA_KATEGORI[nama]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </nav>
       </header>
       <main id="isi" className={gaya.isi} tabIndex={-1}>
-        <Outlet context={games} />
+        <Outlet context={daftar} />
       </main>
       <ScrollRestoration />
     </div>

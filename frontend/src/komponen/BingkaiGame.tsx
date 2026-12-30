@@ -1,5 +1,5 @@
 import { useEffectEvent, useLayoutEffect, type RefObject } from "react";
-import type { Game } from "../game.ts";
+import type { Game } from "../karya.ts";
 import { sambungkanGame } from "../penghubung-game.ts";
 
 type Props = {

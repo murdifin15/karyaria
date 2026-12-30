@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { periksaInfoGame, slugValid } from "../src/game.ts";
+import { periksaInfoGame } from "../src/game.ts";
+import { slugValid } from "../src/isian.ts";
 import { infoContoh } from "./bantuan.ts";
 
 function kesalahan(isi: string): string {

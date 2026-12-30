@@ -1,8 +1,8 @@
-import type { Game } from "./game.ts";
+import type { Karya } from "./karya.ts";
 import { ALAMAT_HALAMAN } from "./rute.ts";
 
 type Lingkungan = {
-  /** File web dan game yang diunggah ke Cloudflare. */
+  /** File web, game, dan gambar karya yang diunggah ke Cloudflare. */
   ASSETS: { fetch(permintaan: Request): Promise<Response> };
 };
 
@@ -10,7 +10,7 @@ type Lingkungan = {
  * Pengganti Express di Cloudflare. File yang ada dikirim langsung oleh Cloudflare, jadi program
  * ini hanya dipanggil untuk /api dan alamat yang tidak punya file. Jawabannya sama dengan app.ts.
  */
-export function buatWorker(games: Game[]) {
+export function buatWorker(karya: Karya[]) {
   return {
     async fetch(permintaan: Request, { ASSETS }: Lingkungan): Promise<Response> {
       const alamat = new URL(permintaan.url);
@@ -22,12 +22,12 @@ export function buatWorker(games: Game[]) {
       if (pathname === "/api/status") {
         return Response.json({ status: "ok", waktuServer: new Date().toISOString() });
       }
-      if (pathname === "/api/games") return Response.json({ games });
+      if (pathname === "/api/karya") return Response.json({ karya });
 
-      const slug = /^\/api\/games\/([^/]+)$/.exec(pathname)?.[1];
+      const slug = /^\/api\/karya\/([^/]+)$/.exec(pathname)?.[1];
       if (slug) {
-        const game = games.find((game) => game.slug === slug);
-        return game ? Response.json(game) : tidakAda("Game tidak ditemukan");
+        const satu = karya.find((satu) => satu.slug === slug);
+        return satu ? Response.json(satu) : tidakAda("Karya tidak ditemukan");
       }
 
       if (ALAMAT_HALAMAN.test(pathname)) {

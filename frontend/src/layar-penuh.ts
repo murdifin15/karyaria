@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
-import type { Game } from "./game.ts";
+import type { Game } from "./karya.ts";
 
 type InfoLayar = Pick<Game, "rasio" | "kontrol">;
 

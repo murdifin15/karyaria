@@ -1,6 +1,8 @@
-# Tasks: Lapakgame MVP
+# Tasks: Karyaria
 
-**Status: MVP selesai, 27 Desember 2026.** Uji Safari dicatat terpisah di bagian "Setelah MVP".
+**Sekarang: tahap 12 selesai, izin tayang diberikan 30 Desember 2026.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
+
+**Status: MVP selesai, 27 Desember 2026.** Uji Safari dicatat terpisah di bagian "Nanti".
 
 Kerjakan berurutan. Centang setelah bagian "Selesai bila" terbukti, bukan setelah kodenya ditulis.
 
@@ -118,7 +120,49 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 
 **Selesai bila:** di HP yang tegak, mengetuk game di katalog langsung menampilkannya mendatar memenuhi layar.
 
-## Setelah MVP (jangan dikerjakan dulu)
-- Game sungguhan pertama
+## 12. Menjadi Karyaria
+
+### 12.1 Dokumen
+- [x] Bahas pengunjung, isi awal, dan yang terjadi saat karya diklik
+- [x] Perbarui `PRD.md`, `StyleGuide.md`, dan `Tasks.md`
+- [x] Ketiga file disetujui
+
+### 12.2 Data
+- [x] Buat bentuk dan pemeriksa `karya.json` untuk web dan app
+- [x] Baca `backend/karya/`, gabungkan dengan game, dan tolak slug yang kembar
+- [x] Ganti `/api/games` menjadi `/api/karya` di `app.ts` dan `worker.ts`
+- [x] Ikutkan gambar karya di hasil build Cloudflare
+- [x] Uji: karya valid, isi rusak, alamat bukan `https`, slug kembar, dan jawaban Express sama dengan Worker
+
+**Selesai bila:** Pacuan Kuda muncul di `/api/karya` tanpa mengubah `game.json`, dan folder rusak tidak menghilangkan karya lain.
+
+### 12.3 Nama
+- [x] Ganti nama di situs, judul tab, README, dan terminal
+- [x] Pertahankan `sumber: "lapakgame"`, `lapakgame:riwayat`, nama Worker, dan alamat lama
+- [x] Minta sesi Pacuan Kuda mengganti kalimat "menu Lapakgame"
+
+**Selesai bila:** skor lama masih muncul di riwayat, dan `/main/pacuan-kuda` tetap terbuka.
+
+### 12.4 Tampilan
+- [x] Muat skill `frontend-design`
+- [x] Ubah menu menjadi Semua karya, Game, Web, App, dan Riwayat main
+- [x] Buat sampul dengan bentuk layar untuk web dan app
+- [x] Buat halaman per jenis dan "Segera hadir"
+- [x] Buat halaman info web dan app
+- [x] Kritik lewat screenshot, lalu perbaiki
+
+**Selesai bila:** semua halaman sesuai StyleGuide di lebar 320, 390, 768, 1366, dan 1920px.
+
+### 12.5 Pemeriksaan akhir
+- [x] Pasang satu web dan satu app uji tanpa mengubah kode, lalu hapus lagi
+- [x] Mainkan Pacuan Kuda sampai selesai, di laptop dan di tiruan HP
+- [x] Coba dengan keyboard, di Chrome, Edge, dan Firefox, dan dengan Lighthouse
+- [x] Tulis "Cara menambah karya" di `README.md`
+- [x] Tunjukkan hasilnya, lalu minta izin commit dan push
+
+**Selesai bila:** ketujuh syarat di PRD bagian 10 terpenuhi.
+
+## Nanti (jangan dikerjakan dulu)
+- Karya web pertama (Bima-Nesia sudah online) dan app pertama
 - Domain sendiri, dan menguji di Safari
 - Tahap 2: login, leaderboard online, favorit, panel admin, SQLite

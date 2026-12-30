@@ -1,17 +1,19 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
-import type { Game } from "../game.ts";
-import { useDaftarGame } from "../komponen/Kerangka.tsx";
+import type { Game } from "../karya.ts";
+import { useDaftarKarya } from "../komponen/Kerangka.tsx";
 import { Pesan } from "../komponen/Pesan.tsx";
 import { TautanTombol, Tombol } from "../komponen/Tombol.tsx";
 import { siapkanLayar } from "../layar-penuh.ts";
 import { penyimpanan, useRiwayat } from "../penyimpanan.ts";
 import { tulisSkor, tulisWaktu, type Catatan } from "../riwayat.ts";
+import { semuaGame } from "../saring.ts";
 import gaya from "./Riwayat.module.css";
 
 export function Riwayat() {
   const { riwayat, tersimpan } = useRiwayat();
-  const games = useDaftarGame();
+  const daftar = useDaftarKarya();
+  const games = daftar.jenis === "siap" ? semuaGame(daftar.data.karya) : [];
   const judulRef = useRef<HTMLHeadingElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [baruDihapus, setBaruDihapus] = useState(false);
@@ -20,8 +22,8 @@ export function Riwayat() {
   // Riwayat bisa hanya berisi game yang sudah dicopot dari katalog. Tidak ada yang bisa ditampilkan.
   const kosong =
     riwayat.length === 0 ||
-    (games.jenis === "siap" &&
-      !riwayat.some((catatan) => games.data.games.some(({ slug }) => slug === catatan.slug)));
+    (daftar.jenis === "siap" &&
+      !riwayat.some((catatan) => games.some(({ slug }) => slug === catatan.slug)));
 
   function hapus() {
     penyimpanan.ubah(() => []);
@@ -33,7 +35,7 @@ export function Riwayat() {
 
   return (
     <div className={gaya.halaman}>
-      <title>Riwayat main | Lapakgame</title>
+      <title>Riwayat main | Karyaria</title>
       <h1 ref={judulRef} tabIndex={-1}>
         Riwayat main
       </h1>
@@ -44,8 +46,8 @@ export function Riwayat() {
       {kosong ? (
         <>
           <p>Belum ada riwayat. Mainkan satu game dan skornya muncul di sini.</p>
-          <TautanTombol jenis="utama" to="/">
-            Kembali ke katalog
+          <TautanTombol jenis="utama" to="/game">
+            Lihat game
           </TautanTombol>
         </>
       ) : (
@@ -55,12 +57,12 @@ export function Riwayat() {
               ? "Skor dan riwayat hanya tersimpan di browser ini, di perangkat ini."
               : "Browser ini memblokir penyimpanan, jadi riwayat hilang saat halaman ditutup."}
           </p>
-          {games.jenis === "memuat" && <p>Mengambil daftar game...</p>}
-          {games.jenis === "siap" && <Daftar riwayat={riwayat} games={games.data.games} />}
-          {(games.jenis === "gagal" || games.jenis === "tidak-ada") && (
+          {daftar.jenis === "memuat" && <p>Mengambil daftar karya...</p>}
+          {daftar.jenis === "siap" && <Daftar riwayat={riwayat} games={games} />}
+          {(daftar.jenis === "gagal" || daftar.jenis === "tidak-ada") && (
             <Pesan
               tingkat={2}
-              judul="Daftar game tidak bisa diambil"
+              judul="Daftar karya tidak bisa diambil"
               isi="Riwayatmu masih tersimpan. Periksa koneksi, lalu muat ulang."
               tindakan={
                 <Tombol jenis="utama" onClick={() => location.reload()}>

@@ -1,4 +1,4 @@
-/* Layar sempit: nama situs dan menu utama sebaris, kategori di bawahnya. */
+/* Layar sempit: nama situs dan riwayat sebaris, pilihan jenis di bawahnya. */
 .samping {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -29,8 +29,15 @@
   list-style: none;
 }
 
-.utama {
+.lain {
+  grid-area: 1 / 2;
   justify-content: flex-end;
+}
+
+.jenis {
+  grid-column: 1 / -1;
+  gap: var(--jarak-2);
+  margin-block-start: var(--jarak-2);
 }
 
 .navigasi a {
@@ -59,30 +66,12 @@
   }
 }
 
-/* Judul kategori tetap dibaca pembaca layar walau tidak terlihat di layar sempit. */
-.judulKategori {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.navigasi > div {
-  grid-column: 1 / -1;
-  margin-block-start: var(--jarak-2);
-}
-
-.kategori {
-  gap: var(--jarak-2);
-}
-
-.kategori a {
+.jenis a {
   padding-inline: var(--jarak-3);
   background: var(--rangka);
 }
 
-.kategori a[aria-current="page"] {
+.jenis a[aria-current="page"] {
   background: var(--pilih);
 }
 
@@ -121,7 +110,7 @@
 }
 
 @media (max-width: 899.98px) {
-  .hanyaLebar {
+  .navigasi .hanyaLebar {
     display: none;
   }
 }
@@ -161,10 +150,15 @@
     display: grid;
     justify-content: stretch;
     gap: var(--jarak-1);
+    margin: 0;
+  }
+
+  .navigasi .lain {
+    margin-block-start: var(--jarak-5);
   }
 
   .navigasi a,
-  .kategori a {
+  .jenis a {
     padding-inline: var(--jarak-3);
     background: none;
     font-size: 1rem;
@@ -172,20 +166,6 @@
 
   .navigasi a[aria-current="page"] {
     background: var(--pilih);
-  }
-
-  .navigasi > div {
-    margin-block-start: var(--jarak-5);
-  }
-
-  .judulKategori {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 0 var(--jarak-3) var(--jarak-2);
-    clip-path: none;
-    color: var(--redup);
-    font-size: var(--ukuran-keterangan);
   }
 
   .isi {

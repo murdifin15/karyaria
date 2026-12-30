@@ -1,4 +1,4 @@
-// Mengumpulkan hasil build frontend dan semua game ke folder dist, siap diunggah ke Cloudflare.
+// Mengumpulkan hasil build frontend, semua game, dan gambar karya ke folder dist, siap diunggah ke Cloudflare.
 // Dijalankan lewat: npm run build:cloudflare
 import { cp, mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -6,6 +6,7 @@ import { bacaKatalog } from "./katalog.ts";
 
 const AKAR = path.join(import.meta.dirname, "..", "..");
 const FOLDER_GAMES = path.join(AKAR, "backend", "games");
+const FOLDER_KARYA = path.join(AKAR, "backend", "karya");
 const HASIL = path.join(AKAR, "dist");
 const FOLDER_WEB = path.join(HASIL, "web");
 const BATAS_FILE = 25 * 1024 * 1024; // batas Cloudflare untuk satu file
@@ -18,24 +19,25 @@ const HEADERS = `/assets/*
   Access-Control-Allow-Origin: *
 `;
 
-const { games, dilewati } = await bacaKatalog(FOLDER_GAMES);
+const { karya, dilewati } = await bacaKatalog({ folderGames: FOLDER_GAMES, folderKarya: FOLDER_KARYA });
 for (const { folder, kesalahan } of dilewati) {
-  console.warn(`Game dilewati: games/${folder}`);
+  console.warn(`Karya dilewati: ${folder}`);
   for (const pesan of kesalahan) console.warn(`  - ${pesan}`);
 }
 
 await rm(HASIL, { recursive: true, force: true });
 await mkdir(FOLDER_WEB, { recursive: true });
 await cp(path.join(AKAR, "frontend", "dist"), FOLDER_WEB, { recursive: true });
-for (const { slug } of games) {
-  await cp(path.join(FOLDER_GAMES, slug), path.join(FOLDER_WEB, "games", slug), { recursive: true });
+for (const { jenis, slug } of karya) {
+  const [asal, tujuan] = jenis === "game" ? [FOLDER_GAMES, "games"] : [FOLDER_KARYA, "karya"];
+  await cp(path.join(asal, slug), path.join(FOLDER_WEB, tujuan, slug), { recursive: true });
 }
 await writeFile(path.join(FOLDER_WEB, "_headers"), HEADERS);
 
-// Cloudflare tidak bisa membaca folder saat berjalan, jadi daftar game ditulis ke dalam program.
+// Cloudflare tidak bisa membaca folder saat berjalan, jadi daftar karya ditulis ke dalam program.
 await writeFile(
   path.join(HASIL, "worker.js"),
-  `import { buatWorker } from "../backend/src/worker.ts";\n\nexport default buatWorker(${JSON.stringify(games, null, 2)});\n`,
+  `import { buatWorker } from "../backend/src/worker.ts";\n\nexport default buatWorker(${JSON.stringify(karya, null, 2)});\n`,
 );
 
 const terlaluBesar: string[] = [];
@@ -49,4 +51,4 @@ if (terlaluBesar.length > 0) {
   process.exit(1);
 }
 
-console.log(`Siap untuk Cloudflare: ${games.length} game, di folder dist`);
+console.log(`Siap untuk Cloudflare: ${karya.length} karya, di folder dist`);

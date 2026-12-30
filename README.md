@@ -1,17 +1,19 @@
-# Lapakgame
+# Karyaria
 
 [![Periksa](https://github.com/murdifin15/lapakgame/actions/workflows/periksa.yml/badge.svg)](https://github.com/murdifin15/lapakgame/actions/workflows/periksa.yml)
 
-Wadah untuk beberapa game web buatan sendiri. Pemain memilih game dari katalog dan langsung main di browser, tanpa instal dan tanpa daftar. Pembuat game cukup menambah satu folder, tanpa mengubah kode platform.
+Etalase karya digital buatan sendiri: game, web, dan app. Pengunjung memilih karya lalu langsung mencobanya, tanpa daftar. Pembuat karya cukup menambah satu folder, tanpa mengubah kode platform.
 
 **Buka webnya: https://lapakgame.murdifin15.workers.dev**
 
-![Halaman katalog Lapakgame sebelum ada game yang dipasang](docs/gambar/katalog.webp)
+![Halaman Semua karya di Karyaria](docs/gambar/katalog.webp)
 
-- **Katalog** dengan pencarian dan kategori.
-- **Halaman main** dengan layar penuh, untuk keyboard maupun sentuhan.
-- **Skor dan riwayat** yang tersimpan di browser pemain.
+- **Game** dimainkan di situs ini, dengan layar penuh, untuk keyboard maupun sentuhan.
+- **Web** dan **app** punya halaman info dengan tombol "Buka web" atau "Unduh APK".
+- **Skor dan riwayat** tersimpan di browser pemain.
 - **Game terisolasi.** Tiap game berjalan di iframe terkunci, jadi game yang rusak tidak ikut merusak web.
+
+Dulu bernama Lapakgame. Nama lama masih dipakai di alamat web, repositori, dan sambungan game, supaya tautan dan game yang sudah ada tetap bekerja.
 
 Dibuat dengan React, Vite, Express, dan TypeScript.
 
@@ -26,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:5400. Hentikan dengan Ctrl+C. Katalognya masih kosong sampai kamu [menambah game](#cara-menambah-game).
+Buka http://localhost:5400. Hentikan dengan Ctrl+C. Lihat cara [menambah game](#cara-menambah-game) atau [menambah web dan app](#cara-menambah-web-atau-app).
 
 ## Perintah
 
@@ -38,7 +40,7 @@ Buka http://localhost:5400. Hentikan dengan Ctrl+C. Katalognya masih kosong samp
 | `npm run cek` | Memeriksa tipe TypeScript |
 | `npm test` | Menjalankan pengujian |
 | `npm run build` | Membuat hasil build frontend di `frontend/dist` |
-| `npm run build:cloudflare` | Mengumpulkan web dan game di `dist`, siap untuk Cloudflare |
+| `npm run build:cloudflare` | Mengumpulkan situs dan semua karya di `dist`, siap untuk Cloudflare |
 | `npm run cloudflare` | Menjalankan simulasi Cloudflare di http://localhost:4600 |
 
 Hentikan `npm run dev` sebelum `npm start`, karena keduanya memakai port 4400. Untuk `start:wifi`, buka alamat "Dari HP" yang muncul di terminal, dan pakai hanya di Wi-Fi yang kamu percaya. Bila Windows bertanya soal firewall, izinkan untuk jaringan privat.
@@ -49,6 +51,7 @@ Hentikan `npm run dev` sebelum `npm start`, karena keduanya memakai port 4400. U
 backend/
   src/          server Express, port 4400
   games/        satu folder per game
+  karya/        satu folder per web atau app
   test/
 frontend/
   src/
@@ -67,7 +70,7 @@ wrangler.jsonc    pengaturan Cloudflare
 
 ## Menayangkan di Cloudflare
 
-Web dan game tayang di satu Cloudflare Worker, cukup dengan paket gratis. File dikirim langsung oleh Cloudflare, dan [worker.ts](backend/src/worker.ts) menggantikan Express untuk alamat `/api`. Pengaturannya ada di [wrangler.jsonc](wrangler.jsonc).
+Situs dan semua karya tayang di satu Cloudflare Worker, cukup dengan paket gratis. File dikirim langsung oleh Cloudflare, dan [worker.ts](backend/src/worker.ts) menggantikan Express untuk alamat `/api`. Pengaturannya ada di [wrangler.jsonc](wrangler.jsonc).
 
 1. Coba dulu dengan `npm run cloudflare`.
 2. Di [dashboard Cloudflare](https://dash.cloudflare.com), buat Worker baru dengan mengimpor repositori GitHub ini.
@@ -146,7 +149,7 @@ Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan 
         kirim("selesai", { skor }); // skor dikirim sekali, di akhir ronde
       }
 
-      // ---- Penghubung ke Lapakgame. Bagian ini sama untuk semua game. ----
+      // ---- Penghubung ke Karyaria. Bagian ini sama untuk semua game. ----
       function kirim(jenis, data = {}) {
         parent.postMessage({ sumber: "lapakgame", versi: 1, jenis, data }, "*");
       }
@@ -178,6 +181,42 @@ Semua isian wajib ada. Pilihan untuk `kategori`, `rasio`, dan `skor` dijelaskan 
 - Bisa dimainkan dengan sentuhan. Bila tidak, isi `"sentuh": null`, lalu pemain HP diberi tahu.
 - Tombol panah dan Spasi memanggil `event.preventDefault()`, supaya halaman tidak ikut bergulir.
 - Dicoba di laptop dan di HP.
+
+## Cara menambah web atau app
+
+**1. Buat folder** di `backend/karya/`, misalnya `backend/karya/kamus-bima/`. Namanya hanya huruf kecil, angka, dan tanda hubung, dan tidak boleh sama dengan nama game.
+
+**2. Buat `karya.json`.** Contoh untuk web:
+
+```json
+{
+  "jenis": "web",
+  "judul": "Kamus Bima",
+  "deskripsi": "Mencari arti kata Bahasa Bima.",
+  "penjelasan": "Ketik satu kata, lalu artinya muncul. Bisa juga diucapkan.",
+  "sampul": "sampul.webp",
+  "gambar": [],
+  "tautan": "https://kamus-bima.example.com",
+  "tanggalRilis": "2026-12-30"
+}
+```
+
+Untuk app, isi `"jenis": "app"`, lalu ganti `tautan` dengan `unduhan`:
+
+```json
+"unduhan": {
+  "alamat": "https://github.com/nama/app/releases/download/v1.0/app.apk",
+  "versi": "1.0",
+  "ukuran": "18 MB",
+  "androidMinimal": "8.0"
+}
+```
+
+Simpan APK di GitHub Releases, bukan di repositori ini. Aturan lengkapnya ada di [PRD bagian 6.5](docs/PRD.md).
+
+**3. Buat `sampul.webp`,** yaitu tangkapan layar asli. Ukurannya 1600 x 1000 untuk web dan 1080 x 2160 untuk app. Boleh ada sampai empat gambar tambahan, dan nama filenya ditulis di `gambar`.
+
+**4. Nyalakan ulang server.** Bila karyanya tidak muncul, terminal menuliskan alasannya.
 
 ## Lisensi
 

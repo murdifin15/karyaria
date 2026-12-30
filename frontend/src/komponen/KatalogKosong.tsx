@@ -1,6 +1,6 @@
 import gaya from "./KatalogKosong.module.css";
 
-/** Pengganti daftar sampul selama belum ada game yang terpasang. */
+/** Pengganti daftar karya selama belum ada yang terpasang. */
 export function KatalogKosong() {
   return (
     <section className={gaya.kosong}>
@@ -13,8 +13,8 @@ export function KatalogKosong() {
         <circle cx="478" cy="243" r="40" fill="#ff6a3d" />
       </svg>
       <div className={gaya.teks}>
-        <h1>Game pertama sedang dibuat</h1>
-        <p>Begitu selesai, langsung bisa dimainkan di sini.</p>
+        <h1>Karya pertama sedang dibuat</h1>
+        <p>Begitu selesai, langsung bisa dicoba di sini.</p>
       </div>
     </section>
   );

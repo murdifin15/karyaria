@@ -1,5 +1,5 @@
 // Isi riwayat dan cara mengubahnya. Tempat menyimpannya ada di penyimpanan.ts.
-import type { Game } from "./game.ts";
+import type { Game } from "./karya.ts";
 
 export type Catatan = {
   slug: string;
