@@ -1,0 +1,13 @@
+{
+  "judul": "Estafet 17-an",
+  "deskripsi": "Balap karung, balap sepeda, lalu makan kerupuk. Jadi regu tercepat.",
+  "kategori": "refleks",
+  "sampul": "sampul.webp",
+  "rasio": "16:9",
+  "kontrol": {
+    "keyboard": "Spasi untuk ketuk dan kayuh, panah untuk pindah, P untuk jeda",
+    "sentuh": "Ketuk, tahan, dan geser"
+  },
+  "skor": { "urutan": "terendah", "satuan": "detik" },
+  "tanggalRilis": "2026-12-31"
+}
