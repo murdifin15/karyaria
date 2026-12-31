@@ -1,6 +1,6 @@
 # Tasks: Karyaria
 
-**Sekarang: tahap 13 selesai, kecuali mematikan alamat lama di Cloudflare.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
+**Sekarang: tahap 13 selesai.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
 
 **Status: MVP selesai, 27 Desember 2026.** Uji Safari dicatat terpisah di bagian "Nanti".
 
@@ -171,7 +171,7 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Buka alamat baru di HP lewat kuota
 - [x] Pasang versi Pacuan Kuda terbaru
 - [x] Ganti alamat situs di README kedua repo
-- [ ] Matikan alamat lama di Cloudflare
+- [x] Matikan alamat lama di Cloudflare (Worker `lapakgame` dihapus, 31 Desember 2026)
 
 **Selesai bila:** situs terbuka di HP lewat kuota, dan push ke `main` memperbaruinya.
 
