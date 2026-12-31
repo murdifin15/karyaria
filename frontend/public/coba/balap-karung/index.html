@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Balap Karung</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-N0o0OAjK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWKi2RG3.css">
+  </head>
+  <body>
+    <main id="arena">
+      <canvas id="dunia" role="img" aria-label="Pelari di dalam karung dilihat dari belakang"></canvas>
+
+      <div class="atas">
+        <p id="jarak" class="papan-kecil">0,0 m</p>
+        <div class="tombol-atas">
+          <button type="button" id="buka-setel" aria-expanded="false" aria-controls="setel">Setel</button>
+          <button type="button" id="ulang">Ulangi</button>
+        </div>
+      </div>
+
+      <p id="kata" role="status"></p>
+      <p id="petunjuk">Ketuk untuk mulai. Ketuk lagi saat karung menyentuh tanah.</p>
+
+      <div class="bawah">
+        <p class="uji"><span id="fps"></span><span id="selisih">Belum ada ketukan</span></p>
+        <p id="irama" role="img" aria-label="Irama 0 dari 4"><span>irama</span><i></i><i></i><i></i><i></i></p>
+      </div>
+
+      <section id="setel" hidden aria-label="Setel lompatan">
+        <ul id="daftar-setel"></ul>
+        <div class="kaki-setel">
+          <button type="button" id="awal-setel">Angka awal</button>
+          <button type="button" id="tutup-setel">Tutup</button>
+        </div>
+      </section>
+    </main>
+    <p class="putar">Putar HP-mu mendatar supaya arenanya besar.</p>
+  </body>
+</html>
