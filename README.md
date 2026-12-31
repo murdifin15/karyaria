@@ -4,7 +4,7 @@
 
 Etalase karya digital buatan sendiri: game, web, dan app. Pengunjung memilih karya lalu langsung mencobanya, tanpa daftar. Pembuat karya cukup menambah satu folder, tanpa mengubah kode platform.
 
-**Buka webnya: https://lapakgame.murdifin15.workers.dev**
+**Buka webnya: https://karyaria-eight.vercel.app**
 
 ![Halaman Semua karya di Karyaria](docs/gambar/katalog.webp)
 
@@ -13,7 +13,7 @@ Etalase karya digital buatan sendiri: game, web, dan app. Pengunjung memilih kar
 - **Skor dan riwayat** tersimpan di browser pemain.
 - **Game terisolasi.** Tiap game berjalan di iframe terkunci, jadi game yang rusak tidak ikut merusak web.
 
-Dulu bernama Lapakgame. Nama lama masih dipakai di alamat web dan sambungan game, supaya tautan dan game yang sudah ada tetap bekerja.
+Dulu bernama Lapakgame. Nama lama masih dipakai di sambungan game, supaya game yang sudah ada tetap bekerja.
 
 Dibuat dengan React, Vite, Express, dan TypeScript.
 
@@ -71,7 +71,8 @@ vercel.json       pengaturan Vercel
 Situs yang tayang hanya berisi file, tanpa program server. `npm run build:vercel` mengumpulkan semuanya di `dist`, termasuk daftar karya di `dist/data`, dan [vercel.json](vercel.json) mengarahkan `/api` ke sana. Express hanya dipakai di laptop.
 
 1. Di [dashboard Vercel](https://vercel.com/new), impor repositori GitHub ini.
-2. Biarkan semua pengaturannya, karena sudah dibaca dari `vercel.json`. Tekan Deploy.
+2. Ubah Application Preset menjadi **Other**. Tebakan Vercel, "Services", tidak cocok untuk proyek ini. Pengaturan lain sudah dibaca dari `vercel.json`.
+3. Tekan Deploy.
 
 Setelah itu, setiap unggahan ke cabang `main` ikut memperbarui web.
 

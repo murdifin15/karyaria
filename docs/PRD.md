@@ -255,7 +255,7 @@ Di dalam Pacuan Kuda ada satu kalimat yang menyebut "menu Lapakgame". Itu diubah
 | Risiko | Penanganan |
 |---|---|
 | Etalase terlihat kosong karena karyanya baru satu | "Segera hadir" punya gambar sendiri. Penyelesaian sebenarnya adalah menambah karya; Bima-Nesia sudah online dan bisa dipasang kapan saja. |
-| Situs tidak bisa dibuka lewat kuota di HP kamu, padahal lewat Wi-Fi bisa. Dugaan terkuat: jaringan itu menahan nama `workers.dev`. | Pindah ke Vercel. Perlu dibuktikan dengan membuka alamat barunya lewat kuota. |
+| Situs tidak bisa dibuka lewat kuota di HP kamu, padahal lewat Wi-Fi bisa. Dugaan terkuat: jaringan itu menahan nama `workers.dev`. | Selesai: situs pindah ke Vercel, dan alamat barunya terbuka lewat kuota (31 Desember 2026). |
 | Tautan web atau APK mati | Alamatnya diperiksa saat karya dipasang |
 | Android memperingatkan pengunjung saat memasang APK | Dijelaskan di halaman info |
 | Aturan sambungan berubah setelah banyak game dibuat | Setiap pesan membawa nomor `versi` |

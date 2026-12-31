@@ -1,6 +1,6 @@
 # Tasks: Karyaria
 
-**Sekarang: tahap 13, pindah ke Vercel.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
+**Sekarang: tahap 13 selesai, kecuali mematikan alamat lama di Cloudflare.** Tahap 0 sampai 11 dikerjakan saat namanya masih Lapakgame.
 
 **Status: MVP selesai, 27 Desember 2026.** Uji Safari dicatat terpisah di bagian "Nanti".
 
@@ -166,11 +166,12 @@ Mengganti tampilan lapangan engklek di tahap 4 sampai 7.
 - [x] Pisahkan repo: `karyaria` untuk etalase, dan `pacuan-kuda` untuk kode gamenya
 - [x] Ganti program Cloudflare dengan hasil build yang hanya berisi file
 - [x] Uji: data sama dengan jawaban Express, dan alamat halaman sama dengan `vercel.json`
-- [ ] Hubungkan repo ke Vercel, lalu tayangkan
-- [ ] Mainkan Pacuan Kuda sampai selesai di alamat baru
-- [ ] Buka alamat baru di HP lewat kuota
-- [ ] Pasang versi Pacuan Kuda terbaru
-- [ ] Ganti alamat situs di README kedua repo, lalu putuskan nasib alamat Cloudflare
+- [x] Hubungkan repo ke Vercel, lalu tayangkan di https://karyaria-eight.vercel.app
+- [x] Mainkan Pacuan Kuda sampai selesai di alamat baru, di laptop dan di tiruan HP
+- [x] Buka alamat baru di HP lewat kuota
+- [x] Pasang versi Pacuan Kuda terbaru
+- [x] Ganti alamat situs di README kedua repo
+- [ ] Matikan alamat lama di Cloudflare
 
 **Selesai bila:** situs terbuka di HP lewat kuota, dan push ke `main` memperbaruinya.
 
