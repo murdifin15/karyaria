@@ -1,0 +1,13 @@
+{
+  "judul": "Balap Karung",
+  "deskripsi": "Ketuk tepat saat mendarat dan jadi yang pertama sampai finis.",
+  "kategori": "refleks",
+  "sampul": "sampul.webp",
+  "rasio": "16:9",
+  "kontrol": {
+    "keyboard": "Spasi atau Enter untuk melompat, P untuk jeda",
+    "sentuh": "Ketuk arena tepat saat mendarat"
+  },
+  "skor": { "urutan": "terendah", "satuan": "detik" },
+  "tanggalRilis": "2026-12-31"
+}
