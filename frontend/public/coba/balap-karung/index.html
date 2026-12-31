@@ -6,30 +6,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Balap Karung</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-N0o0OAjK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWKi2RG3.css">
+    <script type="module" crossorigin src="./assets/index-Db5neZ4L.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DpanKxRE.css">
   </head>
   <body>
     <main id="arena">
       <canvas id="dunia" role="img" aria-label="Pelari di dalam karung dilihat dari belakang"></canvas>
 
       <div class="atas">
-        <p id="jarak" class="papan-kecil">0,0 m</p>
+        <div class="papan-kiri">
+          <p id="waktu" class="papan-kecil">0,00</p>
+          <p id="urutan" class="papan-kecil">ke-1</p>
+        </div>
+        <div id="kemajuan" role="img" aria-label="Kemajuan keempat peserta menuju finis">
+          <b class="kamu">1</b><b>2</b><b>3</b><b>4</b>
+        </div>
         <div class="tombol-atas">
-          <button type="button" id="buka-setel" aria-expanded="false" aria-controls="setel">Setel</button>
-          <button type="button" id="ulang">Ulangi</button>
+          <button type="button" id="buka-setel" aria-expanded="false" aria-controls="setel" hidden>Setel</button>
+          <button type="button" id="ulang" hidden>Ulangi</button>
         </div>
       </div>
 
+      <p id="aba" role="status"></p>
       <p id="kata" role="status"></p>
-      <p id="petunjuk">Ketuk untuk mulai. Ketuk lagi saat karung menyentuh tanah.</p>
+      <p id="petunjuk" hidden>Ketuk untuk melompat, lalu ketuk lagi saat karung menyentuh tanah.</p>
+
+      <section id="awal" class="panel">
+        <h1>Balap Karung</h1>
+        <p>Ketuk saat karung menyentuh tanah.</p>
+        <button type="button" id="mulai">Mulai</button>
+      </section>
+
+      <section id="hasil" class="panel" hidden aria-labelledby="juara">
+        <h2 id="juara"></h2>
+        <ol id="daftar-juara"></ol>
+        <button type="button" id="lagi">Main lagi</button>
+      </section>
 
       <div class="bawah">
         <p class="uji"><span id="fps"></span><span id="selisih">Belum ada ketukan</span></p>
         <p id="irama" role="img" aria-label="Irama 0 dari 4"><span>irama</span><i></i><i></i><i></i><i></i></p>
       </div>
 
-      <section id="setel" hidden aria-label="Setel lompatan">
+      <section id="setel" class="panel-setel panel" hidden aria-label="Setel lompatan">
         <ul id="daftar-setel"></ul>
         <div class="kaki-setel">
           <button type="button" id="awal-setel">Angka awal</button>
