@@ -3,22 +3,94 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Coba sepeda dan kerupuk</title>
-    <style>html,body{overscroll-behavior:none;height:100%;margin:0;overflow:hidden}body{color:#1c3566;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#1c3566;font-family:Atkinson Hyperlegible Next Variable,sans-serif}canvas{width:100vw;height:100dvh;display:block}[hidden]{display:none!important}.papan{background:#fbfbf6;border:3px solid #1c3566;border-radius:4px;padding:4px 14px;font-weight:700;position:absolute}#waktu{font:800 34px Big Shoulders Stencil Variable,sans-serif;top:10px;left:28px}#info{padding:10px 14px;font-size:18px;top:10px;right:28px}#info i{vertical-align:middle;border:2px solid #1c3566;width:9px;height:20px;margin:0 2px;display:inline-block}#info i.isi{background:#d92d2a;border-color:#d92d2a}#petunjuk{text-align:center;width:max-content;max-width:86vw;font-size:16px;bottom:10px;left:50%;translate:-50%}#kata{color:#fbfbf6;background:#1c3566;padding:2px 18px;font:800 44px Big Shoulders Stencil Variable,sans-serif;position:absolute;top:18%;left:50%;translate:-50%}#menu{text-align:center;width:min(420px,84vw);padding:14px 18px 18px;top:50%;left:50%;translate:-50% -50%}#menu h1{margin:0 0 6px;font:800 34px Big Shoulders Stencil Variable,sans-serif}#menu p{white-space:pre-line;margin:0 0 12px;font-weight:400}button{color:#fbfbf6;cursor:pointer;background:#d92d2a;border:3px solid #fbfbf6;border-radius:4px;outline:2px solid #1c3566;min-height:46px;margin:4px;padding:0 18px;font:700 18px Atkinson Hyperlegible Next Variable,sans-serif}button:focus-visible{outline:4px solid #1c3566}</style>
-    <script type="module" crossorigin src="./assets/coba-DPZRAqhP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/coba-9N_KDjuo.css">
+    <title>Estafet 17-an</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-CUw-54Qy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cl2XRQnD.css">
   </head>
   <body>
-    <canvas></canvas>
-    <div id="waktu" class="papan" hidden></div>
-    <div id="info" class="papan" hidden></div>
-    <div id="kata" hidden></div>
-    <div id="petunjuk" class="papan" hidden></div>
-    <div id="menu" class="papan">
-      <h1 id="judul">Coba dulu</h1>
-      <p id="isi">Bentuknya masih sederhana. Yang dinilai: enak atau tidak kendalinya.</p>
-      <button id="sepeda" type="button">Coba sepeda</button>
-      <button id="kerupuk" type="button">Coba kerupuk</button>
-    </div>
+    <main id="arena" class="menu">
+      <canvas id="dunia" role="img" aria-label="Lapangan estafet 17-an: balap karung, balap sepeda, dan makan kerupuk"></canvas>
+
+      <div class="atas">
+        <div class="papan-kiri">
+          <p id="waktu" class="papan-kecil">0,00</p>
+          <p id="urutan" class="papan-kecil">ke-1</p>
+        </div>
+        <div class="tengah">
+          <div id="kemajuan" role="img" aria-label="Kemajuan keempat regu menuju finis">
+            <b class="kamu">1</b><b>2</b><b>3</b><b>4</b>
+          </div>
+          <p id="nama-bagian" aria-hidden="true"><span class="aktif">karung</span><span>sepeda</span><span>kerupuk</span></p>
+        </div>
+        <div class="tombol-atas">
+          <button type="button" id="buka-setel" aria-expanded="false" aria-controls="setel" hidden>Setel</button>
+          <button type="button" id="tombol-suara" class="ikon" aria-label="Suara" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 4V5L7 9H3z" />
+              <path class="gelombang" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" />
+              <path class="bisu" d="M16 9l6 6M22 9l-6 6" />
+            </svg>
+          </button>
+          <button type="button" id="tombol-jeda" class="ikon" aria-label="Jeda" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <p id="aba" role="status"></p>
+      <p id="kata" role="status"></p>
+      <p id="petunjuk" hidden></p>
+      <div id="oper" role="status" hidden>
+        <h2></h2>
+        <p></p>
+      </div>
+
+      <section id="awal" class="panel">
+        <div class="spanduk">
+          <h1>Estafet 17-an</h1>
+          <p>Balap karung, balap sepeda, lalu makan kerupuk.</p>
+        </div>
+        <button type="button" id="mulai">Mulai</button>
+      </section>
+
+      <section id="jeda" class="panel papan-tulis" hidden aria-labelledby="judul-jeda">
+        <h2 id="judul-jeda">Jeda</h2>
+        <button type="button" id="lanjut">Lanjutkan</button>
+        <button type="button" id="ulang">Ulangi</button>
+      </section>
+
+      <section id="hasil" class="panel papan-tulis" hidden aria-labelledby="juara">
+        <h2 id="juara"></h2>
+        <ol id="daftar-juara"></ol>
+        <dl id="waktu-bagian">
+          <div><dt>Karung</dt><dd id="waktu-karung"></dd></div>
+          <div><dt>Sepeda</dt><dd id="waktu-sepeda"></dd></div>
+          <div><dt>Kerupuk</dt><dd id="waktu-kerupuk"></dd></div>
+        </dl>
+        <p id="rekor" hidden></p>
+        <button type="button" id="lagi">Main lagi</button>
+      </section>
+
+      <div id="angin" aria-hidden="true"></div>
+
+      <div class="bawah">
+        <p class="uji"><span id="fps"></span><span id="selisih">Belum ada ketukan</span></p>
+        <p id="irama" class="ukuran" role="img" aria-label="Irama 0 dari 4"><span>irama</span><i></i><i></i><i></i><i></i></p>
+        <p id="jarak" class="ukuran" hidden></p>
+        <p id="gigitan" class="ukuran" role="img" aria-label="Kerupuk dimakan 0 dari 10" hidden>
+          <span>kerupuk</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </p>
+      </div>
+
+      <section id="setel" class="panel-setel panel" hidden aria-label="Setel lompatan">
+        <ul id="daftar-setel"></ul>
+        <div class="kaki-setel">
+          <button type="button" id="awal-setel">Angka awal</button>
+          <button type="button" id="tutup-setel">Tutup</button>
+        </div>
+      </section>
+    </main>
+    <p class="putar">Putar HP-mu mendatar supaya arenanya besar.</p>
   </body>
 </html>
