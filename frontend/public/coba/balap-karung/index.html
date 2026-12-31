@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Balap Karung</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-Db5neZ4L.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DpanKxRE.css">
+    <script type="module" crossorigin src="./assets/index-D55QivXj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D_jAnk1x.css">
   </head>
   <body>
-    <main id="arena">
+    <main id="arena" class="menu">
       <canvas id="dunia" role="img" aria-label="Pelari di dalam karung dilihat dari belakang"></canvas>
 
       <div class="atas">
@@ -23,7 +23,16 @@
         </div>
         <div class="tombol-atas">
           <button type="button" id="buka-setel" aria-expanded="false" aria-controls="setel" hidden>Setel</button>
-          <button type="button" id="ulang" hidden>Ulangi</button>
+          <button type="button" id="tombol-suara" class="ikon" aria-label="Suara" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 4V5L7 9H3z" />
+              <path class="gelombang" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" />
+              <path class="bisu" d="M16 9l6 6M22 9l-6 6" />
+            </svg>
+          </button>
+          <button type="button" id="tombol-jeda" class="ikon" aria-label="Jeda" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+          </button>
         </div>
       </div>
 
@@ -32,16 +41,26 @@
       <p id="petunjuk" hidden>Ketuk untuk melompat, lalu ketuk lagi saat karung menyentuh tanah.</p>
 
       <section id="awal" class="panel">
-        <h1>Balap Karung</h1>
-        <p>Ketuk saat karung menyentuh tanah.</p>
+        <div class="spanduk">
+          <h1>Balap Karung</h1>
+          <p>Ketuk saat karung menyentuh tanah.</p>
+        </div>
         <button type="button" id="mulai">Mulai</button>
       </section>
 
-      <section id="hasil" class="panel" hidden aria-labelledby="juara">
+      <section id="jeda" class="panel papan-tulis" hidden aria-labelledby="judul-jeda">
+        <h2 id="judul-jeda">Jeda</h2>
+        <button type="button" id="lanjut">Lanjutkan</button>
+        <button type="button" id="ulang">Ulangi</button>
+      </section>
+
+      <section id="hasil" class="panel papan-tulis" hidden aria-labelledby="juara">
         <h2 id="juara"></h2>
         <ol id="daftar-juara"></ol>
         <button type="button" id="lagi">Main lagi</button>
       </section>
+
+      <div id="angin" aria-hidden="true"></div>
 
       <div class="bawah">
         <p class="uji"><span id="fps"></span><span id="selisih">Belum ada ketukan</span></p>
