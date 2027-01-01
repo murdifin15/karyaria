@@ -19,3 +19,6 @@ Thumbs.db
 
 # Kode sumber tiap game punya repo sendiri. Yang masuk ke repo ini hanya hasil jadinya, di backend/games.
 /Game/
+
+# Tiap web punya repo sendiri, sama seperti game.
+/Web/

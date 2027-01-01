@@ -1,0 +1,10 @@
+{
+  "jenis": "web",
+  "judul": "Sewa Kos",
+  "deskripsi": "Pesan kamar kos lewat denah, bayar tagihan, dan lapor kerusakan.",
+  "penjelasan": "Contoh sistem untuk satu tempat kos. Pilih kamar di denah, lalu coba sisi penghuni atau pemilik tanpa mendaftar. Kosnya karangan, pembayarannya simulasi, dan datanya kembali ke awal tiap malam.",
+  "sampul": "sampul.webp",
+  "gambar": ["pemilik.webp", "penghuni.webp"],
+  "tautan": "https://sewa-kos-nine.vercel.app",
+  "tanggalRilis": "2027-01-01"
+}
